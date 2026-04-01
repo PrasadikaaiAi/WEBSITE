@@ -1,0 +1,209 @@
+import React, { useState } from 'react';
+import { Button } from './ui/button';
+import { Input } from './ui/input';
+import { Textarea } from './ui/textarea';
+import { Mail, Phone, MapPin, Send } from 'lucide-react';
+import { toast } from 'sonner';
+
+export const ContactSection = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    company: '',
+    message: ''
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    
+    // Validation
+    if (!formData.name || !formData.email || !formData.message) {
+      toast.error('Please fill in all required fields');
+      return;
+    }
+
+    // Mock submission (will be connected to backend later)
+    console.log('Form submitted:', formData);
+    toast.success('Thank you! We\'ll get back to you soon.');
+    
+    // Reset form
+    setFormData({
+      name: '',
+      email: '',
+      company: '',
+      message: ''
+    });
+  };
+
+  const contactInfo = [
+    {
+      icon: Mail,
+      label: 'Email',
+      value: 'hello@prasadika.com',
+      href: 'mailto:hello@prasadika.com'
+    },
+    {
+      icon: Phone,
+      label: 'Phone',
+      value: '+91-XXXXXXXXXX',
+      href: 'tel:+91XXXXXXXXXX'
+    },
+    {
+      icon: MapPin,
+      label: 'Location',
+      value: 'India',
+      href: null
+    }
+  ];
+
+  return (
+    <section id="contact" className="relative py-24 lg:py-32 overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0 bg-slate-950"></div>
+      <div className="absolute top-1/4 left-0 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"></div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="text-center mb-16 lg:mb-20">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-white mb-6">
+            Let's Build the Future <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">with AI</span>
+          </h2>
+          <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-violet-500 mx-auto mb-8"></div>
+          <p className="max-w-2xl mx-auto text-lg lg:text-xl text-gray-300 font-light">
+            Get in touch with our team to discuss how PRASADIKA can transform your business
+          </p>
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
+          {/* Contact Form */}
+          <div className="bg-slate-900/40 backdrop-blur-xl border border-cyan-500/10 rounded-2xl p-8 lg:p-10 hover:border-cyan-500/30 transition-all duration-500">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div>
+                <label htmlFor="name" className="block text-sm font-light text-gray-300 mb-2">
+                  Name *
+                </label>
+                <Input
+                  id="name"
+                  name="name"
+                  type="text"
+                  value={formData.name}
+                  onChange={handleChange}
+                  placeholder="Your full name"
+                  className="bg-slate-800/50 border-cyan-500/20 focus:border-cyan-400 text-white placeholder:text-gray-500 rounded-lg"
+                  required
+                />
+              </div>
+
+              <div>
+                <label htmlFor="email" className="block text-sm font-light text-gray-300 mb-2">
+                  Email *
+                </label>
+                <Input
+                  id="email"
+                  name="email"
+                  type="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="your.email@example.com"
+                  className="bg-slate-800/50 border-cyan-500/20 focus:border-cyan-400 text-white placeholder:text-gray-500 rounded-lg"
+                  required
+                />
+              </div>
+
+              <div>
+                <label htmlFor="company" className="block text-sm font-light text-gray-300 mb-2">
+                  Company
+                </label>
+                <Input
+                  id="company"
+                  name="company"
+                  type="text"
+                  value={formData.company}
+                  onChange={handleChange}
+                  placeholder="Your company name"
+                  className="bg-slate-800/50 border-cyan-500/20 focus:border-cyan-400 text-white placeholder:text-gray-500 rounded-lg"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="message" className="block text-sm font-light text-gray-300 mb-2">
+                  Message *
+                </label>
+                <Textarea
+                  id="message"
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  placeholder="Tell us about your project and how we can help..."
+                  rows={5}
+                  className="bg-slate-800/50 border-cyan-500/20 focus:border-cyan-400 text-white placeholder:text-gray-500 rounded-lg resize-none"
+                  required
+                />
+              </div>
+
+              <Button
+                type="submit"
+                className="w-full bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 text-white font-normal py-6 rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-cyan-500/50 group"
+              >
+                Send Message
+                <Send className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
+              </Button>
+            </form>
+          </div>
+
+          {/* Contact Information */}
+          <div className="space-y-8">
+            <div className="bg-slate-900/40 backdrop-blur-xl border border-cyan-500/10 rounded-2xl p-8 lg:p-10 hover:border-cyan-500/30 transition-all duration-500">
+              <h3 className="text-2xl font-light text-white mb-6">Contact Information</h3>
+              <div className="space-y-6">
+                {contactInfo.map((info, index) => (
+                  <div key={index} className="flex items-start space-x-4 group">
+                    <div className="w-12 h-12 bg-gradient-to-br from-cyan-500/20 to-violet-500/20 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                      <info.icon className="w-6 h-6 text-cyan-400" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-light text-gray-400 mb-1">{info.label}</p>
+                      {info.href ? (
+                        <a 
+                          href={info.href}
+                          className="text-lg font-light text-white hover:text-cyan-400 transition-colors duration-300"
+                        >
+                          {info.value}
+                        </a>
+                      ) : (
+                        <p className="text-lg font-light text-white">{info.value}</p>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* CTA Box */}
+            <div className="bg-gradient-to-br from-cyan-500/10 to-violet-500/10 border border-cyan-500/20 rounded-2xl p-8 lg:p-10 backdrop-blur-sm">
+              <h3 className="text-2xl font-light text-white mb-4">Ready to Transform?</h3>
+              <p className="text-gray-300 font-light leading-relaxed mb-6">
+                Join leading companies that trust PRASADIKA to power their AI transformation. Let's build something extraordinary together.
+              </p>
+              <div className="flex items-center space-x-2 text-cyan-400">
+                <div className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></div>
+                <span className="text-sm font-light">We typically respond within 24 hours</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ContactSection;
