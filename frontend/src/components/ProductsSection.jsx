@@ -67,7 +67,7 @@ export const ProductsSection = () => {
               <div className="text-sm text-gray-400 font-light">Products in Development</div>
             </div>
             <div className="bg-slate-900/40 backdrop-blur-sm border border-teal-500/10 rounded-xl p-6 text-center hover:border-teal-500/30 transition-all duration-300">
-              <div className="text-3xl font-light text-teal-400 mb-2">2024</div>
+              <div className="text-3xl font-light text-teal-400 mb-2">2027</div>
               <div className="text-sm text-gray-400 font-light">Expected Launch Year</div>
             </div>
             <div className="bg-slate-900/40 backdrop-blur-sm border border-teal-500/10 rounded-xl p-6 text-center hover:border-teal-500/30 transition-all duration-300">
