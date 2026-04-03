@@ -124,11 +124,20 @@ export const HomePage = () => {
           <div className="text-center space-y-8 lg:space-y-12">
             {/* Logo Display */}
             <div className="flex justify-center mb-8 animate-fade-in">
-              <img 
-                src="https://customer-assets.emergentagent.com/job_ai-innovation-hub-25/artifacts/lt3n1lbj_image.png" 
-                alt="PRASADIKA Logo" 
-                className="h-56 w-56 md:h-72 md:w-72"
-              />
+              <div className="relative">
+                {/* Glow effect behind logo */}
+                <div className="absolute inset-0 bg-gradient-to-r from-teal-400/20 to-teal-600/20 rounded-full blur-2xl animate-pulse"></div>
+                
+                {/* Logo with animations */}
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_ai-innovation-hub-25/artifacts/lt3n1lbj_image.png" 
+                  alt="PRASADIKA Logo" 
+                  className="relative h-56 w-56 md:h-72 md:w-72 animate-float drop-shadow-2xl hover:scale-110 transition-transform duration-500"
+                />
+                
+                {/* Rotating ring around logo */}
+                <div className="absolute inset-0 border-2 border-teal-400/30 rounded-full animate-spin-slow"></div>
+              </div>
             </div>
 
             {/* Trust Badge */}
