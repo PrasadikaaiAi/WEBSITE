@@ -8,38 +8,83 @@ export const TestimonialsSection = () => {
   const testimonials = [
     {
       name: 'Rajesh Kumar',
-      role: 'CEO',
+      role: 'CEO & Founder',
       company: 'TechVision Solutions',
-      feedback: 'PRASADIKA\'s AI products have revolutionized our operations. Their Vision AI solution increased our efficiency by 40% and the support has been exceptional.',
-      avatar: 'RK'
+      feedback: 'PRASADIKA\'s AI products have revolutionized our operations. Their Vision AI solution increased our efficiency by 40% within the first quarter. The technical support team is exceptional and their commitment to our success is unmatched. We\'ve seen remarkable improvements in accuracy and cost savings.',
+      avatar: 'RK',
+      industry: 'Manufacturing'
     },
     {
       name: 'Sarah Chen',
       role: 'Head of Innovation',
-      company: 'Digital Dynamics',
-      feedback: 'Working with PRASADIKA has been transformative. Their AI Assist platform streamlined our workflows and their team\'s expertise is unmatched in the industry.',
-      avatar: 'SC'
+      company: 'Digital Dynamics Inc.',
+      feedback: 'Working with PRASADIKA has been transformative for our organization. Their AI Assist platform streamlined our workflows and reduced manual processing time by 60%. The team\'s expertise in AI implementation is truly world-class. They understood our needs and delivered beyond expectations.',
+      avatar: 'SC',
+      industry: 'Technology'
     },
     {
       name: 'Amit Patel',
-      role: 'CTO',
+      role: 'Chief Technology Officer',
       company: 'DataFlow Analytics',
-      feedback: 'PRASADIKA Insights gave us the competitive edge we needed. The platform\'s forecasting accuracy and real-time analytics have been game-changing for our business.',
-      avatar: 'AP'
+      feedback: 'PRASADIKA Insights gave us the competitive edge we desperately needed. The platform\'s forecasting accuracy is remarkable - 95% precision in our Q4 predictions. Real-time analytics have transformed how we make strategic decisions. This is the future of business intelligence.',
+      avatar: 'AP',
+      industry: 'Finance'
     },
     {
       name: 'Michael Rodriguez',
       role: 'Product Director',
-      company: 'VoiceTech Inc',
-      feedback: 'The conversational AI from PRASADIKA Voice has elevated our customer experience to new heights. Natural, intelligent, and incredibly reliable.',
-      avatar: 'MR'
+      company: 'VoiceTech International',
+      feedback: 'The conversational AI from PRASADIKA Voice has elevated our customer experience to unprecedented heights. Natural, intelligent responses and incredibly reliable performance. Our customer satisfaction scores increased by 35% after implementation. Truly revolutionary technology.',
+      avatar: 'MR',
+      industry: 'Customer Service'
     },
     {
       name: 'Priya Sharma',
-      role: 'Founder',
+      role: 'Founder & CEO',
       company: 'SmartOps AI',
-      feedback: 'PRASADIKA doesn\'t just deliver products—they deliver solutions. Their innovation-first approach and commitment to excellence make them our trusted AI partner.',
-      avatar: 'PS'
+      feedback: 'PRASADIKA doesn\'t just deliver products—they deliver transformative solutions. Their innovation-first approach and commitment to excellence make them our trusted AI partner. We\'ve scaled our operations 3x with their technology, and the ROI has been phenomenal.',
+      avatar: 'PS',
+      industry: 'Logistics'
+    },
+    {
+      name: 'James Wilson',
+      role: 'VP of Engineering',
+      company: 'CloudScale Systems',
+      feedback: 'The integration process was seamless, and the results were immediate. PRASADIKA\'s AI solutions are enterprise-grade with incredible scalability. Their APIs are well-documented and their support team is always available. We processed 2M+ transactions in the first month alone.',
+      avatar: 'JW',
+      industry: 'Cloud Services'
+    },
+    {
+      name: 'Elena Martinez',
+      role: 'Director of Operations',
+      company: 'MedTech Innovations',
+      feedback: 'As a healthcare technology company, we needed AI solutions that are not only powerful but also ethical and reliable. PRASADIKA delivered on all fronts. Their Vision AI has improved our diagnostic accuracy by 28% and reduced processing time significantly.',
+      avatar: 'EM',
+      industry: 'Healthcare'
+    },
+    {
+      name: 'David Kim',
+      role: 'Chief Data Officer',
+      company: 'RetailNext Analytics',
+      feedback: 'PRASADIKA Insights transformed how we understand our customers. The predictive analytics are incredibly accurate, helping us optimize inventory and reduce waste by 45%. The platform pays for itself within months. Best investment we\'ve made in years.',
+      avatar: 'DK',
+      industry: 'Retail'
+    },
+    {
+      name: 'Aisha Mohammed',
+      role: 'Innovation Lead',
+      company: 'FutureBank Digital',
+      feedback: 'Security and accuracy are paramount in banking, and PRASADIKA understands this perfectly. Their AI products integrate seamlessly with our existing systems while maintaining the highest security standards. Fraud detection improved by 67% in just 3 months.',
+      avatar: 'AM',
+      industry: 'Banking'
+    },
+    {
+      name: 'Thomas Anderson',
+      role: 'CTO',
+      company: 'EduTech Global',
+      feedback: 'PRASADIKA\'s AI Assist has revolutionized personalized learning for our 500K+ students. The natural language processing is remarkably accurate, and the system learns and adapts brilliantly. Student engagement increased by 52%. This is education technology done right.',
+      avatar: 'TA',
+      industry: 'Education'
     }
   ];
 
@@ -57,42 +102,48 @@ export const TestimonialsSection = () => {
     <section id="testimonials" className="relative py-24 lg:py-32 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-slate-950"></div>
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl"></div>
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-16 lg:mb-20">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-white mb-6">
-            Client <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">Testimonials</span>
+            Client <span className="bg-gradient-to-r from-teal-400 to-teal-300 bg-clip-text text-transparent">Testimonials</span>
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-violet-500 mx-auto mb-8"></div>
+          <div className="w-24 h-1 bg-gradient-to-r from-teal-400 to-teal-600 mx-auto mb-8"></div>
           <p className="max-w-3xl mx-auto text-lg lg:text-xl text-gray-300 font-light">
-            Hear from our satisfied clients and partners
+            Hear from our satisfied clients and partners across 20+ countries and multiple industries
           </p>
         </div>
 
         {/* Testimonial Slider */}
-        <div className="max-w-4xl mx-auto">
-          <div className="relative bg-slate-900/40 backdrop-blur-xl border border-teal-500/10 rounded-2xl p-8 lg:p-12 hover:border-teal-500/30 transition-all duration-500 hover:shadow-2xl hover:shadow-teal-500/10">
+        <div className="max-w-5xl mx-auto">
+          <div className="relative bg-slate-900/40 backdrop-blur-xl border border-teal-500/10 rounded-2xl p-10 lg:p-14 hover:border-teal-500/30 transition-all duration-500 hover:shadow-2xl hover:shadow-teal-500/10">
             {/* Quote Icon */}
-            <div className="absolute top-6 left-6 w-16 h-16 bg-gradient-to-br from-teal-500/20 to-teal-600/20 rounded-full flex items-center justify-center">
+            <div className="absolute top-8 left-8 w-16 h-16 bg-gradient-to-br from-teal-500/20 to-teal-600/20 rounded-full flex items-center justify-center">
               <Quote className="w-8 h-8 text-teal-400" />
             </div>
 
             {/* Content */}
-            <div className="pt-12">
-              <p className="text-xl lg:text-2xl text-gray-200 font-light leading-relaxed mb-8 min-h-[120px]">
+            <div className="pt-16">
+              <p className="text-xl lg:text-2xl text-gray-200 font-light leading-relaxed mb-8 min-h-[160px]">
                 "{currentTestimonial.feedback}"
               </p>
 
               {/* Author Info */}
-              <div className="flex items-center space-x-4">
-                <div className="w-14 h-14 bg-gradient-to-br from-teal-500 to-teal-700 rounded-full flex items-center justify-center">
-                  <span className="text-white font-normal text-lg">{currentTestimonial.avatar}</span>
+              <div className="flex items-start justify-between flex-wrap gap-6">
+                <div className="flex items-center space-x-4">
+                  <div className="w-16 h-16 bg-gradient-to-br from-teal-500 to-teal-700 rounded-full flex items-center justify-center flex-shrink-0">
+                    <span className="text-white font-normal text-xl">{currentTestimonial.avatar}</span>
+                  </div>
+                  <div>
+                    <h4 className="text-xl font-normal text-white">{currentTestimonial.name}</h4>
+                    <p className="text-gray-400 font-light">{currentTestimonial.role}</p>
+                    <p className="text-teal-400 font-light text-sm">{currentTestimonial.company}</p>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="text-lg font-normal text-white">{currentTestimonial.name}</h4>
-                  <p className="text-gray-400 font-light">{currentTestimonial.role}, {currentTestimonial.company}</p>
+                <div className="inline-block px-4 py-2 bg-teal-500/10 border border-teal-500/20 rounded-lg">
+                  <span className="text-teal-400 text-sm font-light">{currentTestimonial.industry}</span>
                 </div>
               </div>
             </div>
