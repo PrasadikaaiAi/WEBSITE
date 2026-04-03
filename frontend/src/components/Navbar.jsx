@@ -39,7 +39,7 @@ export const Navbar = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_ai-innovation-hub-25/artifacts/lt3n1lbj_image.png" 
               alt="PRASADIKA Logo" 
-              className="h-12 w-12 transition-transform duration-300 group-hover:scale-105"
+              className="h-14 w-14 transition-transform duration-300 group-hover:scale-105"
             />
             <span className="text-xl font-light text-white">PRASADIKA</span>
           </Link>

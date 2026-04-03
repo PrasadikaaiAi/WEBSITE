@@ -127,7 +127,7 @@ export const HomePage = () => {
               <img 
                 src="https://customer-assets.emergentagent.com/job_ai-innovation-hub-25/artifacts/lt3n1lbj_image.png" 
                 alt="PRASADIKA Logo" 
-                className="h-32 w-32 md:h-40 md:w-40"
+                className="h-40 w-40 md:h-48 md:w-48"
               />
             </div>
 

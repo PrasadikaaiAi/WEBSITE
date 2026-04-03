@@ -34,7 +34,7 @@ export const Footer = () => {
               <img 
                 src="https://customer-assets.emergentagent.com/job_ai-innovation-hub-25/artifacts/lt3n1lbj_image.png" 
                 alt="PRASADIKA Logo" 
-                className="h-12 w-12"
+                className="h-14 w-14"
               />
               <span className="text-2xl font-light text-white">PRASADIKA</span>
             </div>
