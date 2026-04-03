@@ -134,9 +134,6 @@ export const HomePage = () => {
                   alt="PRASADIKA Logo" 
                   className="relative h-56 w-56 md:h-72 md:w-72 animate-float drop-shadow-2xl hover:scale-110 transition-transform duration-500"
                 />
-                
-                {/* Rotating ring around logo */}
-                <div className="absolute inset-0 border-2 border-teal-400/30 rounded-full animate-spin-slow"></div>
               </div>
             </div>
 
