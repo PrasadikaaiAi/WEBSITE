@@ -1,49 +1,13 @@
 import React from 'react';
-import { Button } from './ui/button';
-import { ArrowRight, Eye, Bot, BarChart3, Mic } from 'lucide-react';
+import { Sparkles, Rocket } from 'lucide-react';
 
 export const ProductsSection = () => {
-  const products = [
-    {
-      name: 'PRASADIKA Vision AI',
-      category: 'Computer Vision',
-      description: 'Intelligent visual recognition and monitoring solution that transforms how businesses understand and analyze visual data',
-      icon: Eye,
-      image: 'https://images.unsplash.com/photo-1647356191320-d7a1f80ca777',
-      gradient: 'from-cyan-500/20 to-violet-500/20'
-    },
-    {
-      name: 'PRASADIKA Assist',
-      category: 'AI Assistant',
-      description: 'Smart AI assistant for productivity and workflow automation that helps teams work smarter and faster',
-      icon: Bot,
-      image: 'https://images.unsplash.com/photo-1645839072940-bb2a4f189ed3',
-      gradient: 'from-violet-500/20 to-purple-500/20'
-    },
-    {
-      name: 'PRASADIKA Insights',
-      category: 'Analytics Platform',
-      description: 'AI analytics platform for intelligent decisions and forecasting that turns data into actionable insights',
-      icon: BarChart3,
-      image: 'https://images.unsplash.com/photo-1644088379091-d574269d422f',
-      gradient: 'from-cyan-500/20 to-blue-500/20'
-    },
-    {
-      name: 'PRASADIKA Voice',
-      category: 'Voice AI',
-      description: 'Conversational voice AI for business and customer interaction that delivers natural, intelligent conversations',
-      icon: Mic,
-      image: 'https://images.pexels.com/photos/17483870/pexels-photo-17483870.png',
-      gradient: 'from-purple-500/20 to-pink-500/20'
-    }
-  ];
-
   return (
     <section id="products" className="relative py-24 lg:py-32 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-slate-950"></div>
-      <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl"></div>
+      <div className="absolute top-0 right-0 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-teal-600/10 rounded-full blur-3xl"></div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         {/* Section Header */}
@@ -57,51 +21,60 @@ export const ProductsSection = () => {
           </p>
         </div>
 
-        {/* Products Grid */}
-        <div className="grid md:grid-cols-2 gap-8 lg:gap-10">
-          {products.map((product, index) => (
-            <div
-              key={index}
-              className="group relative bg-slate-900/40 backdrop-blur-sm border border-teal-500/10 rounded-2xl overflow-hidden hover:border-teal-500/30 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-teal-500/20"
-            >
-              {/* Product Image */}
-              <div className="relative h-48 overflow-hidden">
-                <div 
-                  className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                  style={{ backgroundImage: `url(${product.image})` }}
-                ></div>
-                <div className={`absolute inset-0 bg-gradient-to-br ${product.gradient} mix-blend-overlay`}></div>
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent"></div>
-                
-                {/* Icon */}
-                <div className="absolute top-4 right-4 w-12 h-12 bg-slate-900/80 backdrop-blur-sm border border-cyan-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                  <product.icon className="w-6 h-6 text-cyan-400" />
+        {/* Coming Soon Content */}
+        <div className="max-w-4xl mx-auto">
+          <div className="relative bg-slate-900/40 backdrop-blur-xl border border-teal-500/10 rounded-3xl p-12 lg:p-16 text-center hover:border-teal-500/30 transition-all duration-500 hover:shadow-2xl hover:shadow-teal-500/20">
+            {/* Background Glow */}
+            <div className="absolute inset-0 bg-gradient-to-br from-teal-500/5 via-transparent to-teal-600/5 rounded-3xl"></div>
+            
+            {/* Icons */}
+            <div className="relative z-10 flex justify-center mb-8">
+              <div className="relative">
+                <div className="w-24 h-24 bg-gradient-to-br from-teal-500/20 to-teal-600/20 rounded-full flex items-center justify-center animate-pulse">
+                  <Rocket className="w-12 h-12 text-teal-400" />
                 </div>
-              </div>
-
-              {/* Product Content */}
-              <div className="p-6 lg:p-8">
-                <div className="mb-3">
-                  <span className="inline-block px-3 py-1 bg-teal-500/10 border border-teal-500/20 rounded-full text-xs font-light text-teal-400">
-                    {product.category}
-                  </span>
+                <div className="absolute -top-2 -right-2 w-8 h-8 bg-gradient-to-br from-teal-400 to-teal-600 rounded-full flex items-center justify-center">
+                  <Sparkles className="w-5 h-5 text-white" />
                 </div>
-                <h3 className="text-2xl font-light text-white mb-3 group-hover:text-teal-400 transition-colors duration-300">
-                  {product.name}
-                </h3>
-                <p className="text-gray-400 font-light leading-relaxed mb-6">
-                  {product.description}
-                </p>
-                <Button
-                  variant="ghost"
-                  className="text-teal-400 hover:text-teal-300 hover:bg-teal-500/10 p-0 h-auto font-light group/btn"
-                >
-                  Learn More
-                  <ArrowRight className="ml-2 w-4 h-4 group-hover/btn:translate-x-1 transition-transform duration-300" />
-                </Button>
               </div>
             </div>
-          ))}
+
+            {/* Content */}
+            <div className="relative z-10 space-y-6">
+              <h3 className="text-3xl md:text-4xl lg:text-5xl font-light text-white mb-4">
+                Stay Tuned!
+              </h3>
+              <p className="text-xl md:text-2xl text-teal-400 font-light mb-6">
+                We're bringing something interesting
+              </p>
+              <p className="max-w-2xl mx-auto text-lg text-gray-400 font-light leading-relaxed">
+                Our team is hard at work developing innovative AI solutions that will revolutionize how you work. Exciting products are coming soon that will transform your business operations.
+              </p>
+              
+              {/* Decorative Elements */}
+              <div className="flex justify-center items-center space-x-2 pt-8">
+                <div className="w-2 h-2 bg-teal-400 rounded-full animate-pulse"></div>
+                <div className="w-2 h-2 bg-teal-400 rounded-full animate-pulse" style={{ animationDelay: '0.2s' }}></div>
+                <div className="w-2 h-2 bg-teal-400 rounded-full animate-pulse" style={{ animationDelay: '0.4s' }}></div>
+              </div>
+            </div>
+          </div>
+
+          {/* Additional Info Cards */}
+          <div className="grid md:grid-cols-3 gap-6 mt-12">
+            <div className="bg-slate-900/40 backdrop-blur-sm border border-teal-500/10 rounded-xl p-6 text-center hover:border-teal-500/30 transition-all duration-300">
+              <div className="text-3xl font-light text-teal-400 mb-2">4+</div>
+              <div className="text-sm text-gray-400 font-light">Products in Development</div>
+            </div>
+            <div className="bg-slate-900/40 backdrop-blur-sm border border-teal-500/10 rounded-xl p-6 text-center hover:border-teal-500/30 transition-all duration-300">
+              <div className="text-3xl font-light text-teal-400 mb-2">2024</div>
+              <div className="text-sm text-gray-400 font-light">Expected Launch Year</div>
+            </div>
+            <div className="bg-slate-900/40 backdrop-blur-sm border border-teal-500/10 rounded-xl p-6 text-center hover:border-teal-500/30 transition-all duration-300">
+              <div className="text-3xl font-light text-teal-400 mb-2">AI Powered</div>
+              <div className="text-sm text-gray-400 font-light">Next-Gen Solutions</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
