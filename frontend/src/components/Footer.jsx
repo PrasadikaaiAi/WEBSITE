@@ -32,7 +32,7 @@ export const Footer = () => {
           <div className="lg:col-span-2">
             <div className="flex items-center space-x-3 mb-6">
               <img 
-                src="https://customer-assets.emergentagent.com/job_ai-innovation-hub-25/artifacts/vtoqty50_logo.png" 
+                src="https://customer-assets.emergentagent.com/job_ai-innovation-hub-25/artifacts/lt3n1lbj_image.png" 
                 alt="PRASADIKA Logo" 
                 className="h-12 w-12"
               />

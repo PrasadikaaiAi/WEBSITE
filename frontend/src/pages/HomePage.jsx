@@ -125,7 +125,7 @@ export const HomePage = () => {
             {/* Logo Display */}
             <div className="flex justify-center mb-8 animate-fade-in">
               <img 
-                src="https://customer-assets.emergentagent.com/job_ai-innovation-hub-25/artifacts/vtoqty50_logo.png" 
+                src="https://customer-assets.emergentagent.com/job_ai-innovation-hub-25/artifacts/lt3n1lbj_image.png" 
                 alt="PRASADIKA Logo" 
                 className="h-32 w-32 md:h-40 md:w-40"
               />

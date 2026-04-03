@@ -37,7 +37,7 @@ export const Navbar = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-3 group">
             <img 
-              src="https://customer-assets.emergentagent.com/job_ai-innovation-hub-25/artifacts/vtoqty50_logo.png" 
+              src="https://customer-assets.emergentagent.com/job_ai-innovation-hub-25/artifacts/lt3n1lbj_image.png" 
               alt="PRASADIKA Logo" 
               className="h-12 w-12 transition-transform duration-300 group-hover:scale-105"
             />
