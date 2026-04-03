@@ -75,9 +75,9 @@ export const ContactSection = () => {
         {/* Section Header */}
         <div className="text-center mb-16 lg:mb-20">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-white mb-6">
-            Let's Build the Future <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">with AI</span>
+            Let's Build the Future <span className="bg-gradient-to-r from-teal-400 to-teal-300 bg-clip-text text-transparent">with AI</span>
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-violet-500 mx-auto mb-8"></div>
+          <div className="w-24 h-1 bg-gradient-to-r from-teal-400 to-teal-600 mx-auto mb-8"></div>
           <p className="max-w-2xl mx-auto text-lg lg:text-xl text-gray-300 font-light">
             Get in touch with our team to discuss how PRASADIKA can transform your business
           </p>
@@ -98,7 +98,7 @@ export const ContactSection = () => {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Your full name"
-                  className="bg-slate-800/50 border-cyan-500/20 focus:border-cyan-400 text-white placeholder:text-gray-500 rounded-lg"
+                  className="bg-slate-800/50 border-teal-500/20 focus:border-teal-400 text-white placeholder:text-gray-500 rounded-lg"
                   required
                 />
               </div>
@@ -114,7 +114,7 @@ export const ContactSection = () => {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="your.email@example.com"
-                  className="bg-slate-800/50 border-cyan-500/20 focus:border-cyan-400 text-white placeholder:text-gray-500 rounded-lg"
+                  className="bg-slate-800/50 border-teal-500/20 focus:border-teal-400 text-white placeholder:text-gray-500 rounded-lg"
                   required
                 />
               </div>
@@ -130,7 +130,7 @@ export const ContactSection = () => {
                   value={formData.company}
                   onChange={handleChange}
                   placeholder="Your company name"
-                  className="bg-slate-800/50 border-cyan-500/20 focus:border-cyan-400 text-white placeholder:text-gray-500 rounded-lg"
+                  className="bg-slate-800/50 border-teal-500/20 focus:border-teal-400 text-white placeholder:text-gray-500 rounded-lg"
                 />
               </div>
 
@@ -162,20 +162,20 @@ export const ContactSection = () => {
 
           {/* Contact Information */}
           <div className="space-y-8">
-            <div className="bg-slate-900/40 backdrop-blur-xl border border-cyan-500/10 rounded-2xl p-8 lg:p-10 hover:border-cyan-500/30 transition-all duration-500">
+            <div className="bg-slate-900/40 backdrop-blur-xl border border-teal-500/10 rounded-2xl p-8 lg:p-10 hover:border-teal-500/30 transition-all duration-500">
               <h3 className="text-2xl font-light text-white mb-6">Contact Information</h3>
               <div className="space-y-6">
                 {contactInfo.map((info, index) => (
                   <div key={index} className="flex items-start space-x-4 group">
-                    <div className="w-12 h-12 bg-gradient-to-br from-cyan-500/20 to-violet-500/20 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
-                      <info.icon className="w-6 h-6 text-cyan-400" />
+                    <div className="w-12 h-12 bg-gradient-to-br from-teal-500/20 to-teal-600/20 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                      <info.icon className="w-6 h-6 text-teal-400" />
                     </div>
                     <div>
                       <p className="text-sm font-light text-gray-400 mb-1">{info.label}</p>
                       {info.href ? (
                         <a 
                           href={info.href}
-                          className="text-lg font-light text-white hover:text-cyan-400 transition-colors duration-300"
+                          className="text-lg font-light text-white hover:text-teal-400 transition-colors duration-300"
                         >
                           {info.value}
                         </a>
@@ -189,13 +189,13 @@ export const ContactSection = () => {
             </div>
 
             {/* CTA Box */}
-            <div className="bg-gradient-to-br from-cyan-500/10 to-violet-500/10 border border-cyan-500/20 rounded-2xl p-8 lg:p-10 backdrop-blur-sm">
+            <div className="bg-gradient-to-br from-teal-500/10 to-teal-600/10 border border-teal-500/20 rounded-2xl p-8 lg:p-10 backdrop-blur-sm">
               <h3 className="text-2xl font-light text-white mb-4">Ready to Transform?</h3>
               <p className="text-gray-300 font-light leading-relaxed mb-6">
                 Join leading companies that trust PRASADIKA to power their AI transformation. Let's build something extraordinary together.
               </p>
-              <div className="flex items-center space-x-2 text-cyan-400">
-                <div className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></div>
+              <div className="flex items-center space-x-2 text-teal-400">
+                <div className="w-2 h-2 bg-teal-400 rounded-full animate-pulse"></div>
                 <span className="text-sm font-light">We typically respond within 24 hours</span>
               </div>
             </div>

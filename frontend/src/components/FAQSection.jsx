@@ -44,9 +44,9 @@ export const FAQSection = () => {
         {/* Section Header */}
         <div className="text-center mb-16 lg:mb-20">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-white mb-6">
-            Frequently Asked <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">Questions</span>
+            Frequently Asked <span className="bg-gradient-to-r from-teal-400 to-teal-300 bg-clip-text text-transparent">Questions</span>
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-violet-500 mx-auto mb-8"></div>
+          <div className="w-24 h-1 bg-gradient-to-r from-teal-400 to-teal-600 mx-auto mb-8"></div>
           <p className="max-w-2xl mx-auto text-lg lg:text-xl text-gray-300 font-light">
             Everything you need to know about PRASADIKA and our AI solutions
           </p>
@@ -58,9 +58,9 @@ export const FAQSection = () => {
             <AccordionItem 
               key={index} 
               value={`item-${index}`}
-              className="bg-slate-900/40 backdrop-blur-sm border border-cyan-500/10 rounded-xl px-6 hover:border-cyan-500/30 transition-all duration-300 data-[state=open]:border-cyan-500/40 data-[state=open]:shadow-lg data-[state=open]:shadow-cyan-500/10"
+              className="bg-slate-900/40 backdrop-blur-sm border border-teal-500/10 rounded-xl px-6 hover:border-teal-500/30 transition-all duration-300 data-[state=open]:border-teal-500/40 data-[state=open]:shadow-lg data-[state=open]:shadow-teal-500/10"
             >
-              <AccordionTrigger className="text-left text-lg font-light text-white hover:text-cyan-400 transition-colors duration-300 py-5 hover:no-underline">
+              <AccordionTrigger className="text-left text-lg font-light text-white hover:text-teal-400 transition-colors duration-300 py-5 hover:no-underline">
                 {faq.question}
               </AccordionTrigger>
               <AccordionContent className="text-gray-400 font-light leading-relaxed pb-5">
@@ -77,7 +77,7 @@ export const FAQSection = () => {
           </p>
           <a 
             href="#contact" 
-            className="inline-block text-cyan-400 hover:text-cyan-300 font-light transition-colors duration-300 group"
+            className="inline-block text-teal-400 hover:text-teal-300 font-light transition-colors duration-300 group"
             onClick={(e) => {
               e.preventDefault();
               const element = document.querySelector('#contact');

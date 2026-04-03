@@ -73,10 +73,10 @@ export const TestimonialsSection = () => {
 
         {/* Testimonial Slider */}
         <div className="max-w-4xl mx-auto">
-          <div className="relative bg-slate-900/40 backdrop-blur-xl border border-cyan-500/10 rounded-2xl p-8 lg:p-12 hover:border-cyan-500/30 transition-all duration-500 hover:shadow-2xl hover:shadow-cyan-500/10">
+          <div className="relative bg-slate-900/40 backdrop-blur-xl border border-teal-500/10 rounded-2xl p-8 lg:p-12 hover:border-teal-500/30 transition-all duration-500 hover:shadow-2xl hover:shadow-teal-500/10">
             {/* Quote Icon */}
-            <div className="absolute top-6 left-6 w-16 h-16 bg-gradient-to-br from-cyan-500/20 to-violet-500/20 rounded-full flex items-center justify-center">
-              <Quote className="w-8 h-8 text-cyan-400" />
+            <div className="absolute top-6 left-6 w-16 h-16 bg-gradient-to-br from-teal-500/20 to-teal-600/20 rounded-full flex items-center justify-center">
+              <Quote className="w-8 h-8 text-teal-400" />
             </div>
 
             {/* Content */}
@@ -87,7 +87,7 @@ export const TestimonialsSection = () => {
 
               {/* Author Info */}
               <div className="flex items-center space-x-4">
-                <div className="w-14 h-14 bg-gradient-to-br from-cyan-500 to-violet-600 rounded-full flex items-center justify-center">
+                <div className="w-14 h-14 bg-gradient-to-br from-teal-500 to-teal-700 rounded-full flex items-center justify-center">
                   <span className="text-white font-normal text-lg">{currentTestimonial.avatar}</span>
                 </div>
                 <div>
@@ -98,11 +98,11 @@ export const TestimonialsSection = () => {
             </div>
 
             {/* Navigation Buttons */}
-            <div className="flex items-center justify-between mt-8 pt-8 border-t border-cyan-500/10">
+            <div className="flex items-center justify-between mt-8 pt-8 border-t border-teal-500/10">
               <Button
                 onClick={prevTestimonial}
                 variant="ghost"
-                className="text-cyan-400 hover:text-cyan-300 hover:bg-cyan-500/10 rounded-lg group"
+                className="text-teal-400 hover:text-teal-300 hover:bg-teal-500/10 rounded-lg group"
               >
                 <ChevronLeft className="w-5 h-5 mr-1 group-hover:-translate-x-1 transition-transform duration-300" />
                 Previous
@@ -116,7 +116,7 @@ export const TestimonialsSection = () => {
                     onClick={() => setCurrentIndex(index)}
                     className={`w-2 h-2 rounded-full transition-all duration-300 ${
                       index === currentIndex 
-                        ? 'w-8 bg-gradient-to-r from-cyan-400 to-violet-500' 
+                        ? 'w-8 bg-gradient-to-r from-teal-400 to-teal-600' 
                         : 'bg-gray-600 hover:bg-gray-500'
                     }`}
                   />
@@ -140,3 +140,4 @@ export const TestimonialsSection = () => {
 };
 
 export default TestimonialsSection;
+;

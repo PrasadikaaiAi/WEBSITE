@@ -49,9 +49,9 @@ export const ProductsSection = () => {
         {/* Section Header */}
         <div className="text-center mb-16 lg:mb-20">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-white mb-6">
-            Our <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">Products</span>
+            Our <span className="bg-gradient-to-r from-teal-400 to-teal-300 bg-clip-text text-transparent">Products</span>
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-violet-500 mx-auto mb-8"></div>
+          <div className="w-24 h-1 bg-gradient-to-r from-teal-400 to-teal-600 mx-auto mb-8"></div>
           <p className="max-w-3xl mx-auto text-lg lg:text-xl text-gray-300 font-light">
             Cutting-edge AI solutions designed to transform your business
           </p>
@@ -62,7 +62,7 @@ export const ProductsSection = () => {
           {products.map((product, index) => (
             <div
               key={index}
-              className="group relative bg-slate-900/40 backdrop-blur-sm border border-cyan-500/10 rounded-2xl overflow-hidden hover:border-cyan-500/30 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-cyan-500/20"
+              className="group relative bg-slate-900/40 backdrop-blur-sm border border-teal-500/10 rounded-2xl overflow-hidden hover:border-teal-500/30 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-teal-500/20"
             >
               {/* Product Image */}
               <div className="relative h-48 overflow-hidden">
@@ -82,11 +82,11 @@ export const ProductsSection = () => {
               {/* Product Content */}
               <div className="p-6 lg:p-8">
                 <div className="mb-3">
-                  <span className="inline-block px-3 py-1 bg-cyan-500/10 border border-cyan-500/20 rounded-full text-xs font-light text-cyan-400">
+                  <span className="inline-block px-3 py-1 bg-teal-500/10 border border-teal-500/20 rounded-full text-xs font-light text-teal-400">
                     {product.category}
                   </span>
                 </div>
-                <h3 className="text-2xl font-light text-white mb-3 group-hover:text-cyan-400 transition-colors duration-300">
+                <h3 className="text-2xl font-light text-white mb-3 group-hover:text-teal-400 transition-colors duration-300">
                   {product.name}
                 </h3>
                 <p className="text-gray-400 font-light leading-relaxed mb-6">
@@ -94,7 +94,7 @@ export const ProductsSection = () => {
                 </p>
                 <Button
                   variant="ghost"
-                  className="text-cyan-400 hover:text-cyan-300 hover:bg-cyan-500/10 p-0 h-auto font-light group/btn"
+                  className="text-teal-400 hover:text-teal-300 hover:bg-teal-500/10 p-0 h-auto font-light group/btn"
                 >
                   Learn More
                   <ArrowRight className="ml-2 w-4 h-4 group-hover/btn:translate-x-1 transition-transform duration-300" />
