@@ -26,7 +26,7 @@ export const FAQSection = () => {
     },
     {
       question: 'How can we contact your team?',
-      answer: 'You can reach us through our contact form on this website, email us at hello@prasadika.com, or call us at +91-XXXXXXXXXX. Our team is ready to discuss how our AI solutions can help transform your business.'
+      answer: 'You can reach us through our contact form on this website, email us at prasadikaai@gmail.com, or call us at +91-8377002929. Our team based in New Delhi, India is ready to discuss how our AI solutions can help transform your business.'
     },
     {
       question: 'Are your products scalable for businesses?',
@@ -38,7 +38,7 @@ export const FAQSection = () => {
     <section id="faq" className="relative py-24 lg:py-32 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-900/50 to-slate-950"></div>
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>
 
       <div className="relative z-10 max-w-4xl mx-auto px-6 lg:px-8">
         {/* Section Header */}

@@ -47,19 +47,19 @@ export const ContactSection = () => {
     {
       icon: Mail,
       label: 'Email',
-      value: 'hello@prasadika.com',
-      href: 'mailto:hello@prasadika.com'
+      value: 'prasadikaai@gmail.com',
+      href: 'mailto:prasadikaai@gmail.com'
     },
     {
       icon: Phone,
       label: 'Phone',
-      value: '+91-XXXXXXXXXX',
-      href: 'tel:+91XXXXXXXXXX'
+      value: '+91-8377002929',
+      href: 'tel:+918377002929'
     },
     {
       icon: MapPin,
       label: 'Location',
-      value: 'India',
+      value: 'New Delhi, India',
       href: null
     }
   ];

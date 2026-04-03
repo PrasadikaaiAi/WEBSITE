@@ -42,17 +42,17 @@ export const Footer = () => {
               Building intelligent products for the future. PRASADIKA develops original AI solutions that transform businesses and shape tomorrow's technology.
             </p>
             <div className="space-y-3">
-              <a href="mailto:hello@prasadika.com" className="flex items-center space-x-3 text-gray-400 hover:text-teal-400 transition-colors duration-300 group">
+              <a href="mailto:prasadikaai@gmail.com" className="flex items-center space-x-3 text-gray-400 hover:text-teal-400 transition-colors duration-300 group">
                 <Mail className="w-5 h-5" />
-                <span className="font-light">hello@prasadika.com</span>
+                <span className="font-light">prasadikaai@gmail.com</span>
               </a>
-              <a href="tel:+91XXXXXXXXXX" className="flex items-center space-x-3 text-gray-400 hover:text-teal-400 transition-colors duration-300 group">
+              <a href="tel:+918377002929" className="flex items-center space-x-3 text-gray-400 hover:text-teal-400 transition-colors duration-300 group">
                 <Phone className="w-5 h-5" />
-                <span className="font-light">+91-XXXXXXXXXX</span>
+                <span className="font-light">+91-8377002929</span>
               </a>
               <div className="flex items-center space-x-3 text-gray-400">
                 <MapPin className="w-5 h-5" />
-                <span className="font-light">India</span>
+                <span className="font-light">New Delhi, India</span>
               </div>
             </div>
           </div>
