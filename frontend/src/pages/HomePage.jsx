@@ -24,13 +24,6 @@ export const HomePage = () => {
     }
   ];
 
-  const companyStats = [
-    { label: 'Team Members', value: '50+' },
-    { label: 'Countries Served', value: '20+' },
-    { label: 'AI Products', value: '4' },
-    { label: 'Satisfied Clients', value: '100+' }
-  ];
-
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-950 via-teal-950/20 to-slate-950">
       <Navbar />
@@ -157,16 +150,6 @@ export const HomePage = () => {
               <p className="text-lg lg:text-xl text-gray-400 font-light leading-relaxed">
                 Founded with the belief that AI should be powerful yet accessible, we're committed to building products that not only leverage cutting-edge technology but also prioritize user experience, ethical AI practices, and sustainable innovation.
               </p>
-            </div>
-
-            {/* Company Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
-              {companyStats.map((stat, index) => (
-                <div key={index} className="bg-slate-900/40 backdrop-blur-sm border border-teal-500/10 rounded-xl p-6 text-center hover:border-teal-500/30 transition-all duration-300 hover:-translate-y-1">
-                  <div className="text-3xl md:text-4xl font-light text-teal-400 mb-2">{stat.value}</div>
-                  <div className="text-sm text-gray-400 font-light">{stat.label}</div>
-                </div>
-              ))}
             </div>
 
             {/* Highlights Grid */}
