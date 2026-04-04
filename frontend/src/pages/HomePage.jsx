@@ -97,19 +97,6 @@ export const HomePage = () => {
         {/* Background */}
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-teal-950/30 to-slate-950"></div>
-          
-          {/* Hero Image with Overlay */}
-          <div 
-            className="absolute inset-0 opacity-20"
-            style={{
-              backgroundImage: 'url(https://images.unsplash.com/photo-1672581437674-3186b17b405a)',
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              backgroundRepeat: 'no-repeat'
-            }}
-          >
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-transparent"></div>
-          </div>
 
           {/* Animated Gradient Orbs */}
           <div className="absolute top-1/4 -left-48 w-96 h-96 bg-teal-500/20 rounded-full blur-3xl animate-pulse"></div>
