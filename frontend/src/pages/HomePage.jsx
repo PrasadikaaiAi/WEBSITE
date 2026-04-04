@@ -144,10 +144,10 @@ export const HomePage = () => {
               <p className="text-lg lg:text-xl text-gray-300 font-light leading-relaxed mb-6">
                 PRASADIKA is a visionary AI company focused on building original AI products, smart systems, and next-generation solutions. We don't just adapt technology—we create it from the ground up.
               </p>
-              <p className="text-lg lg:text-xl text-gray-400 font-light leading-relaxed mb-6">
+              <p className="text-lg lg:text-xl text-gray-200 font-light leading-relaxed mb-6">
                 Our team of 50+ talented engineers, designers, and AI researchers combines deep technical expertise with product-led thinking to deliver intelligent solutions that are scalable, reliable, and designed for real-world impact across industries.
               </p>
-              <p className="text-lg lg:text-xl text-gray-400 font-light leading-relaxed">
+              <p className="text-lg lg:text-xl text-gray-200 font-light leading-relaxed">
                 Founded with the belief that AI should be powerful yet accessible, we're committed to building products that not only leverage cutting-edge technology but also prioritize user experience, ethical AI practices, and sustainable innovation.
               </p>
             </div>
