@@ -12,6 +12,7 @@ export const ContactSection = () => {
     company: '',
     message: ''
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -21,7 +22,7 @@ export const ContactSection = () => {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     
     // Validation
@@ -30,17 +31,42 @@ export const ContactSection = () => {
       return;
     }
 
-    // Mock submission (will be connected to backend later)
-    console.log('Form submitted:', formData);
-    toast.success('Thank you! We\'ll get back to you soon.');
-    
-    // Reset form
-    setFormData({
-      name: '',
-      email: '',
-      company: '',
-      message: ''
-    });
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      toast.error('Please enter a valid email address');
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      // Submit to Google Apps Script
+      const response = await fetch('https://script.google.com/macros/s/AKfycbzdB42_VBHOf20xkBdgp1EMr9dHXZt-mVRSqYh8DIudtLFTDSfuCUMdOKATawGrFjmyCw/exec', {
+        method: 'POST',
+        mode: 'no-cors', // Important for Google Apps Script
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData)
+      });
+
+      // With no-cors mode, we can't read the response, so we assume success if no error is thrown
+      toast.success('Thank you! Your message has been sent successfully. We\'ll get back to you soon.');
+      
+      // Reset form
+      setFormData({
+        name: '',
+        email: '',
+        company: '',
+        message: ''
+      });
+    } catch (error) {
+      console.error('Form submission error:', error);
+      toast.error('Sorry, there was an error submitting your message. Please try again or email us directly.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const contactInfo = [
@@ -152,9 +178,10 @@ export const ContactSection = () => {
 
               <Button
                 type="submit"
-                className="w-full bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 text-white font-normal py-6 rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-cyan-500/50 group"
+                disabled={isSubmitting}
+                className="w-full bg-gradient-to-r from-teal-500 to-teal-700 hover:from-teal-400 hover:to-teal-600 text-white font-normal py-6 rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-teal-500/50 group disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
               >
-                Send Message
+                {isSubmitting ? 'Sending...' : 'Send Message'}
                 <Send className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
               </Button>
             </form>
