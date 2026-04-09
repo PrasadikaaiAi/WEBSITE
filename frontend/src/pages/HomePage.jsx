@@ -54,7 +54,7 @@ export const HomePage = () => {
                 {/* Logo with animations */}
                 <img 
                   src="https://customer-assets.emergentagent.com/job_ai-innovation-hub-25/artifacts/lt3n1lbj_image.png" 
-                  alt="PRASADIKA Logo" 
+                  alt="PRASADIKA AI Logo" 
                   className="relative h-56 w-56 md:h-72 md:w-72 animate-float drop-shadow-2xl hover:scale-110 transition-transform duration-500"
                 />
               </div>
@@ -70,9 +70,17 @@ export const HomePage = () => {
             <h1 className="text-5xl md:text-6xl lg:text-8xl font-light text-white tracking-tight animate-fade-in-up">
               Welcome to
               <span className="block mt-2 bg-gradient-to-r from-teal-400 via-teal-300 to-teal-400 bg-clip-text text-transparent font-extralight">
-                PRASADIKA
+                PRASADIKA AI
               </span>
             </h1>
+
+            {/* Slogan */}
+            <p className="text-xl md:text-2xl lg:text-3xl font-light text-gray-200 tracking-wide animate-fade-in-up italic" style={{ animationDelay: '0.15s' }}>
+              Co-creating the future{' '}
+              <span className="bg-gradient-to-r from-teal-400 to-teal-300 bg-clip-text text-transparent not-italic font-normal">
+                with AI
+              </span>
+            </p>
 
             {/* Subheadline */}
             <p className="max-w-3xl mx-auto text-lg md:text-xl lg:text-2xl font-light text-gray-300 leading-relaxed animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
@@ -114,7 +122,7 @@ export const HomePage = () => {
           {/* Section Header */}
           <div className="text-center mb-16 lg:mb-20">
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-white mb-6">
-              About <span className="bg-gradient-to-r from-teal-400 to-teal-300 bg-clip-text text-transparent">PRASADIKA</span>
+              About <span className="bg-gradient-to-r from-teal-400 to-teal-300 bg-clip-text text-transparent">PRASADIKA AI</span>
             </h2>
             <div className="w-24 h-1 bg-gradient-to-r from-teal-400 to-teal-600 mx-auto mb-8"></div>
           </div>
@@ -142,7 +150,7 @@ export const HomePage = () => {
             {/* Company Description */}
             <div className="text-center mb-12">
               <p className="text-lg lg:text-xl text-gray-300 font-light leading-relaxed mb-6">
-                PRASADIKA is a visionary AI company focused on building original AI products, smart systems, and next-generation solutions. We don't just adapt technology—we create it from the ground up.
+                PRASADIKA AI is a visionary AI company focused on building original AI products, smart systems, and next-generation solutions. We don't just adapt technology—we create it from the ground up.
               </p>
               <p className="text-lg lg:text-xl text-gray-200 font-light leading-relaxed mb-6">
                 Our team of talented engineers, designers, and AI researchers combines deep technical expertise with product-led thinking to deliver intelligent solutions that are scalable, reliable, and designed for real-world impact across industries.

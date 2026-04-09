@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
-import { Mail, Phone, MapPin, Send } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Linkedin, Twitter, Instagram, Youtube } from 'lucide-react';
 import { toast } from 'sonner';
 
 export const ContactSection = () => {
@@ -79,8 +79,8 @@ export const ContactSection = () => {
     {
       icon: Phone,
       label: 'Phone',
-      value: '+91-8377002929',
-      href: 'tel:+918377002929'
+      value: '+91-93528 34013',
+      href: 'tel:+919352834013'
     },
     {
       icon: MapPin,
@@ -90,12 +90,30 @@ export const ContactSection = () => {
     }
   ];
 
+  const socialLinks = [
+    {
+      icon: Linkedin,
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/company/prasadika-ai/'
+    },
+    {
+      icon: Twitter,
+      label: 'X (Twitter)',
+      href: 'https://x.com/PrasadikaAi'
+    },
+    {
+      icon: Instagram,
+      label: 'Instagram',
+      href: 'https://www.instagram.com/prasadikaai/'
+    }
+  ];
+
   return (
     <section id="contact" className="relative py-24 lg:py-32 overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 bg-slate-950"></div>
-      <div className="absolute top-1/4 left-0 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"></div>
+      <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-900/50 to-slate-950"></div>
+      <div className="absolute top-1/4 left-0 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-teal-600/10 rounded-full blur-3xl"></div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         {/* Section Header */}
@@ -104,14 +122,14 @@ export const ContactSection = () => {
             Let's Build the Future <span className="bg-gradient-to-r from-teal-400 to-teal-300 bg-clip-text text-transparent">with AI</span>
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-teal-400 to-teal-600 mx-auto mb-8"></div>
-          <p className="max-w-2xl mx-auto text-lg lg:text-xl text-gray-300 font-light">
-            Get in touch with our team to discuss how PRASADIKA can transform your business
+          <p className="max-w-2xl mx-auto text-lg lg:text-xl text-gray-200 font-light">
+            Get in touch with our team to discuss how PRASADIKA AI can transform your business
           </p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
           {/* Contact Form */}
-          <div className="bg-slate-900/40 backdrop-blur-xl border border-cyan-500/10 rounded-2xl p-8 lg:p-10 hover:border-cyan-500/30 transition-all duration-500">
+          <div className="bg-slate-800/70 backdrop-blur-xl border border-teal-500/25 rounded-2xl p-8 lg:p-10 hover:border-teal-500/50 transition-all duration-500">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label htmlFor="name" className="block text-sm font-light text-gray-300 mb-2">
@@ -171,7 +189,7 @@ export const ContactSection = () => {
                   onChange={handleChange}
                   placeholder="Tell us about your project and how we can help..."
                   rows={5}
-                  className="bg-slate-800/50 border-cyan-500/20 focus:border-cyan-400 text-white placeholder:text-gray-500 rounded-lg resize-none"
+                  className="bg-slate-700/60 border-teal-500/25 focus:border-teal-400 text-white placeholder:text-gray-400 rounded-lg resize-none"
                   required
                 />
               </div>
@@ -189,43 +207,68 @@ export const ContactSection = () => {
 
           {/* Contact Information */}
           <div className="space-y-8">
-            <div className="bg-slate-900/40 backdrop-blur-xl border border-teal-500/10 rounded-2xl p-8 lg:p-10 hover:border-teal-500/30 transition-all duration-500">
-              <h3 className="text-2xl font-light text-white mb-6">Contact Information</h3>
+            <div className="bg-slate-800/70 backdrop-blur-xl border border-teal-500/25 rounded-2xl p-8 lg:p-10 hover:border-teal-500/50 transition-all duration-500">
+              <h3 className="text-2xl font-light text-white mb-6">Contact Us</h3>
               <div className="space-y-6">
-                {contactInfo.map((info, index) => (
-                  <div key={index} className="flex items-start space-x-4 group">
-                    <div className="w-12 h-12 bg-gradient-to-br from-teal-500/20 to-teal-600/20 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
-                      <info.icon className="w-6 h-6 text-teal-400" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-light text-gray-400 mb-1">{info.label}</p>
-                      {info.href ? (
-                        <a 
-                          href={info.href}
-                          className="text-lg font-light text-white hover:text-teal-400 transition-colors duration-300"
-                        >
-                          {info.value}
-                        </a>
-                      ) : (
-                        <p className="text-lg font-light text-white">{info.value}</p>
-                      )}
-                    </div>
+                {/* Email */}
+                <div className="flex items-start space-x-4 group">
+                  <div className="w-12 h-12 bg-gradient-to-br from-teal-500/20 to-teal-600/20 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                    <Mail className="w-6 h-6 text-teal-400" />
                   </div>
+                  <div>
+                    <p className="text-sm font-light text-gray-400 mb-1">Email</p>
+                    <a href="mailto:prasadikaai@gmail.com" className="text-lg font-light text-white hover:text-teal-400 transition-colors duration-300">
+                      prasadikaai@gmail.com
+                    </a>
+                  </div>
+                </div>
+                {/* Phone */}
+                <div className="flex items-start space-x-4 group">
+                  <div className="w-12 h-12 bg-gradient-to-br from-teal-500/20 to-teal-600/20 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                    <Phone className="w-6 h-6 text-teal-400" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-light text-gray-400 mb-1">Phone</p>
+                    <a href="tel:+919352834013" className="text-lg font-light text-white hover:text-teal-400 transition-colors duration-300">
+                      +91-93528 34013
+                    </a>
+                  </div>
+                </div>
+                {/* Location */}
+                <div className="flex items-start space-x-4 group">
+                  <div className="w-12 h-12 bg-gradient-to-br from-teal-500/20 to-teal-600/20 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                    <MapPin className="w-6 h-6 text-teal-400" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-light text-gray-400 mb-1">Location</p>
+                    <p className="text-lg font-light text-white">New Delhi, India</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-slate-800/70 backdrop-blur-xl border border-teal-500/25 rounded-2xl p-8 lg:p-10 hover:border-teal-500/50 transition-all duration-500">
+              <h3 className="text-2xl font-light text-white mb-4">Connect With Us</h3>
+              <p className="text-gray-300 font-light mb-6">
+                Follow PRASADIKA AI for updates, insights, and product news.
+              </p>
+              <div className="flex flex-wrap gap-4">
+                {socialLinks.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    aria-label={social.label}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-12 h-12 bg-slate-900/50 border border-teal-500/20 rounded-lg flex items-center justify-center hover:bg-teal-500/10 hover:border-teal-400 transition-all duration-300 hover:scale-110 group"
+                  >
+                    <social.icon className="w-5 h-5 text-gray-400 group-hover:text-teal-400 transition-colors duration-300" />
+                  </a>
                 ))}
               </div>
             </div>
 
-            {/* CTA Box */}
-            <div className="bg-gradient-to-br from-teal-500/10 to-teal-600/10 border border-teal-500/20 rounded-2xl p-8 lg:p-10 backdrop-blur-sm">
-              <h3 className="text-2xl font-light text-white mb-4">Ready to Transform?</h3>
-              <p className="text-gray-300 font-light leading-relaxed mb-6">
-                Join leading companies that trust PRASADIKA to power their AI transformation. Let's build something extraordinary together.
-              </p>
-              <div className="flex items-center space-x-2 text-teal-400">
-                <div className="w-2 h-2 bg-teal-400 rounded-full animate-pulse"></div>
-                <span className="text-sm font-light">We typically respond within 24 hours</span>
-              </div>
-            </div>
+
           </div>
         </div>
       </div>

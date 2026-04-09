@@ -30,7 +30,7 @@ export const AboutSection = () => {
         {/* Section Header */}
         <div className="text-center mb-16 lg:mb-20">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-white mb-6">
-            About <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">PRASADIKA</span>
+            About <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">PRASADIKA AI</span>
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-violet-500 mx-auto mb-8"></div>
         </div>
@@ -58,7 +58,7 @@ export const AboutSection = () => {
           {/* Company Description */}
           <div className="text-center mb-16">
             <p className="text-lg lg:text-xl text-gray-300 font-light leading-relaxed mb-6">
-              PRASADIKA is a visionary AI company focused on building original AI products, smart systems, and next-generation solutions. We don't just adapt technology—we create it.
+              PRASADIKA AI is a visionary AI company focused on building original AI products, smart systems, and next-generation solutions. We don't just adapt technology—we create it.
             </p>
             <p className="text-lg lg:text-xl text-gray-400 font-light leading-relaxed">
               Our team combines deep technical expertise with product-led thinking to deliver intelligent solutions that are scalable, reliable, and designed for real-world impact.

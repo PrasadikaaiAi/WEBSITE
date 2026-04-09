@@ -56,7 +56,7 @@ export const HeroSection = () => {
           <h1 className="text-5xl md:text-6xl lg:text-8xl font-light text-white tracking-tight animate-fade-in-up">
             Welcome to
             <span className="block mt-2 bg-gradient-to-r from-cyan-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent font-extralight">
-              PRASADIKA
+              PRASADIKA AI
             </span>
           </h1>
 

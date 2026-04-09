@@ -10,7 +10,7 @@ export const TestimonialsSection = () => {
       name: 'Rajesh Kumar',
       role: 'CEO & Founder',
       company: 'TechVision Solutions',
-      feedback: 'PRASADIKA\'s AI products have revolutionized our operations. Their Vision AI solution increased our efficiency by 40% within the first quarter. The technical support team is exceptional and their commitment to our success is unmatched. We\'ve seen remarkable improvements in accuracy and cost savings.',
+      feedback: 'PRASADIKA AI\'s AI products have revolutionized our operations. Their Vision AI solution increased our efficiency by 40% within the first quarter. The technical support team is exceptional and their commitment to our success is unmatched. We\'ve seen remarkable improvements in accuracy and cost savings.',
       avatar: 'RK',
       industry: 'Manufacturing'
     },
@@ -18,7 +18,7 @@ export const TestimonialsSection = () => {
       name: 'Sarah Chen',
       role: 'Head of Innovation',
       company: 'Digital Dynamics Inc.',
-      feedback: 'Working with PRASADIKA has been transformative for our organization. Their AI Assist platform streamlined our workflows and reduced manual processing time by 60%. The team\'s expertise in AI implementation is truly world-class. They understood our needs and delivered beyond expectations.',
+      feedback: 'Working with PRASADIKA AI has been transformative for our organization. Their AI Assist platform streamlined our workflows and reduced manual processing time by 60%. The team\'s expertise in AI implementation is truly world-class. They understood our needs and delivered beyond expectations.',
       avatar: 'SC',
       industry: 'Technology'
     },
@@ -26,7 +26,7 @@ export const TestimonialsSection = () => {
       name: 'Amit Patel',
       role: 'Chief Technology Officer',
       company: 'DataFlow Analytics',
-      feedback: 'PRASADIKA Insights gave us the competitive edge we desperately needed. The platform\'s forecasting accuracy is remarkable - 95% precision in our Q4 predictions. Real-time analytics have transformed how we make strategic decisions. This is the future of business intelligence.',
+      feedback: 'PRASADIKA AI Insights gave us the competitive edge we desperately needed. The platform\'s forecasting accuracy is remarkable - 95% precision in our Q4 predictions. Real-time analytics have transformed how we make strategic decisions. This is the future of business intelligence.',
       avatar: 'AP',
       industry: 'Finance'
     },
@@ -34,7 +34,7 @@ export const TestimonialsSection = () => {
       name: 'Michael Rodriguez',
       role: 'Product Director',
       company: 'VoiceTech International',
-      feedback: 'The conversational AI from PRASADIKA Voice has elevated our customer experience to unprecedented heights. Natural, intelligent responses and incredibly reliable performance. Our customer satisfaction scores increased by 35% after implementation. Truly revolutionary technology.',
+      feedback: 'The conversational AI from PRASADIKA AI Voice has elevated our customer experience to unprecedented heights. Natural, intelligent responses and incredibly reliable performance. Our customer satisfaction scores increased by 35% after implementation. Truly revolutionary technology.',
       avatar: 'MR',
       industry: 'Customer Service'
     },
@@ -42,7 +42,7 @@ export const TestimonialsSection = () => {
       name: 'Priya Sharma',
       role: 'Founder & CEO',
       company: 'SmartOps AI',
-      feedback: 'PRASADIKA doesn\'t just deliver products—they deliver transformative solutions. Their innovation-first approach and commitment to excellence make them our trusted AI partner. We\'ve scaled our operations 3x with their technology, and the ROI has been phenomenal.',
+      feedback: 'PRASADIKA AI doesn\'t just deliver products—they deliver transformative solutions. Their innovation-first approach and commitment to excellence make them our trusted AI partner. We\'ve scaled our operations 3x with their technology, and the ROI has been phenomenal.',
       avatar: 'PS',
       industry: 'Logistics'
     },
@@ -50,7 +50,7 @@ export const TestimonialsSection = () => {
       name: 'James Wilson',
       role: 'VP of Engineering',
       company: 'CloudScale Systems',
-      feedback: 'The integration process was seamless, and the results were immediate. PRASADIKA\'s AI solutions are enterprise-grade with incredible scalability. Their APIs are well-documented and their support team is always available. We processed 2M+ transactions in the first month alone.',
+      feedback: 'The integration process was seamless, and the results were immediate. PRASADIKA AI\'s AI solutions are enterprise-grade with incredible scalability. Their APIs are well-documented and their support team is always available. We processed 2M+ transactions in the first month alone.',
       avatar: 'JW',
       industry: 'Cloud Services'
     },
@@ -58,7 +58,7 @@ export const TestimonialsSection = () => {
       name: 'Elena Martinez',
       role: 'Director of Operations',
       company: 'MedTech Innovations',
-      feedback: 'As a healthcare technology company, we needed AI solutions that are not only powerful but also ethical and reliable. PRASADIKA delivered on all fronts. Their Vision AI has improved our diagnostic accuracy by 28% and reduced processing time significantly.',
+      feedback: 'As a healthcare technology company, we needed AI solutions that are not only powerful but also ethical and reliable. PRASADIKA AI delivered on all fronts. Their Vision AI has improved our diagnostic accuracy by 28% and reduced processing time significantly.',
       avatar: 'EM',
       industry: 'Healthcare'
     },
@@ -66,7 +66,7 @@ export const TestimonialsSection = () => {
       name: 'David Kim',
       role: 'Chief Data Officer',
       company: 'RetailNext Analytics',
-      feedback: 'PRASADIKA Insights transformed how we understand our customers. The predictive analytics are incredibly accurate, helping us optimize inventory and reduce waste by 45%. The platform pays for itself within months. Best investment we\'ve made in years.',
+      feedback: 'PRASADIKA AI Insights transformed how we understand our customers. The predictive analytics are incredibly accurate, helping us optimize inventory and reduce waste by 45%. The platform pays for itself within months. Best investment we\'ve made in years.',
       avatar: 'DK',
       industry: 'Retail'
     },
@@ -74,7 +74,7 @@ export const TestimonialsSection = () => {
       name: 'Aisha Mohammed',
       role: 'Innovation Lead',
       company: 'FutureBank Digital',
-      feedback: 'Security and accuracy are paramount in banking, and PRASADIKA understands this perfectly. Their AI products integrate seamlessly with our existing systems while maintaining the highest security standards. Fraud detection improved by 67% in just 3 months.',
+      feedback: 'Security and accuracy are paramount in banking, and PRASADIKA AI understands this perfectly. Their AI products integrate seamlessly with our existing systems while maintaining the highest security standards. Fraud detection improved by 67% in just 3 months.',
       avatar: 'AM',
       industry: 'Banking'
     },
@@ -82,7 +82,7 @@ export const TestimonialsSection = () => {
       name: 'Thomas Anderson',
       role: 'CTO',
       company: 'EduTech Global',
-      feedback: 'PRASADIKA\'s AI Assist has revolutionized personalized learning for our 500K+ students. The natural language processing is remarkably accurate, and the system learns and adapts brilliantly. Student engagement increased by 52%. This is education technology done right.',
+      feedback: 'PRASADIKA AI\'s AI Assist has revolutionized personalized learning for our 500K+ students. The natural language processing is remarkably accurate, and the system learns and adapts brilliantly. Student engagement increased by 52%. This is education technology done right.',
       avatar: 'TA',
       industry: 'Education'
     }

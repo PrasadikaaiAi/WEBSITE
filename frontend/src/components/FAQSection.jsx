@@ -9,8 +9,8 @@ import {
 export const FAQSection = () => {
   const faqs = [
     {
-      question: 'What does PRASADIKA do?',
-      answer: 'PRASADIKA is an AI company that develops its own original AI products and intelligent digital solutions. We focus on building next-generation AI systems across computer vision, conversational AI, analytics, and automation to help businesses transform and scale.'
+      question: 'What does PRASADIKA AI do?',
+      answer: 'PRASADIKA AI is an AI company that develops its own original AI products and intelligent digital solutions. We focus on building next-generation AI systems across computer vision, conversational AI, analytics, and automation to help businesses transform and scale.'
     },
     {
       question: 'What kind of AI products do you build?',
@@ -26,11 +26,11 @@ export const FAQSection = () => {
     },
     {
       question: 'How can we contact your team?',
-      answer: 'You can reach us through our contact form on this website, email us at prasadikaai@gmail.com, or call us at +91-8377002929. Our team based in New Delhi, India is ready to discuss how our AI solutions can help transform your business.'
+      answer: 'You can reach us through our contact form on this website, email us at prasadikaai@gmail.com, or call us at +91-93528 34013. Our team based in New Delhi, India is ready to discuss how our AI solutions can help transform your business.'
     },
     {
       question: 'Are your products scalable for businesses?',
-      answer: 'Absolutely. Scalability is built into the core of every PRASADIKA product. Our solutions are designed to grow with your business, handling everything from small-scale deployments to enterprise-level operations with millions of transactions.'
+      answer: 'Absolutely. Scalability is built into the core of every PRASADIKA AI product. Our solutions are designed to grow with your business, handling everything from small-scale deployments to enterprise-level operations with millions of transactions.'
     }
   ];
 
@@ -48,7 +48,7 @@ export const FAQSection = () => {
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-teal-400 to-teal-600 mx-auto mb-8"></div>
           <p className="max-w-2xl mx-auto text-lg lg:text-xl text-gray-300 font-light">
-            Everything you need to know about PRASADIKA and our AI solutions
+            Everything you need to know about PRASADIKA AI and our AI solutions
           </p>
         </div>
 

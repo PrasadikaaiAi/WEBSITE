@@ -52,7 +52,7 @@ export const WhyChooseUsSection = () => {
         {/* Section Header */}
         <div className="text-center mb-16 lg:mb-20">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-white mb-6">
-            Why Choose <span className="bg-gradient-to-r from-teal-400 to-teal-300 bg-clip-text text-transparent">PRASADIKA</span>
+            Why Choose <span className="bg-gradient-to-r from-teal-400 to-teal-300 bg-clip-text text-transparent">PRASADIKA AI</span>
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-teal-400 to-teal-600 mx-auto mb-8"></div>
           <p className="max-w-3xl mx-auto text-lg lg:text-xl text-gray-300 font-light">
@@ -95,7 +95,7 @@ export const WhyChooseUsSection = () => {
               Ready to transform your business with AI?
             </h3>
             <p className="text-gray-300 font-light mb-6 max-w-2xl mx-auto">
-              Join forward-thinking companies that trust PRASADIKA for their AI needs
+              Join forward-thinking companies that trust PRASADIKA AI for their AI needs
             </p>
           </div>
         </div>

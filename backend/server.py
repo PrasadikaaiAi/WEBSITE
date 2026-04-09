@@ -6,7 +6,7 @@ import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
 
@@ -37,6 +37,30 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+
+# ─── Job Application Models ───
+class JobApplication(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    role: str
+    name: str
+    college: str
+    email: str
+    resume_base64: Optional[str] = None
+    resume_name: Optional[str] = None
+    resume_mime: Optional[str] = None
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class JobApplicationCreate(BaseModel):
+    role: str
+    name: str
+    college: str
+    email: str
+    resumeBase64: Optional[str] = None
+    resumeName: Optional[str] = None
+    resumeMime: Optional[str] = None
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
@@ -65,6 +89,35 @@ async def get_status_checks():
             check['timestamp'] = datetime.fromisoformat(check['timestamp'])
     
     return status_checks
+
+
+# ─── Job Application Endpoints ───
+@api_router.post("/applications", response_model=JobApplication)
+async def create_application(input: JobApplicationCreate):
+    app_obj = JobApplication(
+        role=input.role,
+        name=input.name,
+        college=input.college,
+        email=input.email,
+        resume_base64=input.resumeBase64,
+        resume_name=input.resumeName,
+        resume_mime=input.resumeMime,
+    )
+
+    doc = app_obj.model_dump()
+    doc['timestamp'] = doc['timestamp'].isoformat()
+
+    await db.job_applications.insert_one(doc)
+    logger.info(f"New application received: {app_obj.name} for {app_obj.role}")
+    return app_obj
+
+@api_router.get("/applications", response_model=List[JobApplication])
+async def get_applications():
+    applications = await db.job_applications.find({}, {"_id": 0}).to_list(1000)
+    for app in applications:
+        if isinstance(app.get('timestamp'), str):
+            app['timestamp'] = datetime.fromisoformat(app['timestamp'])
+    return applications
 
 # Include the router in the main app
 app.include_router(api_router)
