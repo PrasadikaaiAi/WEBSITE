@@ -8,7 +8,6 @@ export const Footer = () => {
   const quickLinks = [
     { name: 'Home', path: '/' },
     { name: 'Products', path: '/products' },
-    { name: 'Careers', path: '/careers' },
     { name: 'FAQ', path: '/faq' },
     { name: 'Contact', path: '/contact' }
   ];
