@@ -1,86 +1,66 @@
 import React from 'react';
-import { Lightbulb, Target, Zap } from 'lucide-react';
 
-export const AboutSection = () => {
-  const highlights = [
-    {
-      icon: Lightbulb,
-      title: 'Innovation First',
-      description: 'We push boundaries with cutting-edge AI technology and creative solutions'
-    },
-    {
-      icon: Target,
-      title: 'Product-Led Thinking',
-      description: 'Every solution we build is designed with user experience and real-world impact in mind'
-    },
-    {
-      icon: Zap,
-      title: 'Real-World AI Impact',
-      description: 'Our products deliver measurable results that transform businesses and industries'
-    }
-  ];
-
+export const AboutSection = ({ pageHero = false }) => {
   return (
-    <section id="about" className="relative py-24 lg:py-32 overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-900/50 to-slate-950"></div>
-      <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl"></div>
+    <section
+      id="about"
+      className={`relative overflow-hidden bg-slate-950 pb-10 lg:pb-14 ${
+        pageHero ? 'pt-44 md:pt-48 lg:pt-52' : 'pt-20 lg:pt-24'
+      }`}
+    >
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(20,184,166,0.18),transparent_28%),radial-gradient(circle_at_80%_30%,rgba(14,165,233,0.12),transparent_28%),linear-gradient(180deg,rgba(2,6,23,0.42),#020617_86%)]" />
       
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center mb-16 lg:mb-20">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-white mb-6">
-            About <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">PRASADIKA AI</span>
+        <div className="mb-8 text-center lg:mb-9">
+          <h2 className="font-changa-one mb-3 text-5xl text-white md:text-6xl lg:text-8xl">
+            About <span className="bg-gradient-to-r from-teal-400 to-teal-300 bg-clip-text text-transparent">Us</span>
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-violet-500 mx-auto mb-8"></div>
+          <div className="mx-auto h-1 w-24 bg-gradient-to-r from-teal-400 to-teal-600"></div>
         </div>
 
-        {/* Main Content */}
-        <div className="max-w-4xl mx-auto">
-          {/* Mission & Vision */}
-          <div className="bg-slate-900/30 backdrop-blur-xl border border-teal-500/10 rounded-2xl p-8 lg:p-12 mb-12 hover:border-teal-500/30 transition-all duration-500 hover:shadow-2xl hover:shadow-teal-500/10">
-            <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
-              <div>
-                <h3 className="text-2xl font-light text-teal-400 mb-4">Our Mission</h3>
-                <p className="text-gray-300 font-light leading-relaxed">
-                  To build original AI products and smart systems that solve real-world challenges, empowering businesses and individuals with intelligent, scalable solutions.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-2xl font-light text-teal-300 mb-4">Our Vision</h3>
-                <p className="text-gray-300 font-light leading-relaxed">
-                  To be a global leader in AI innovation, creating next-generation products that shape the future of technology and transform how the world works.
-                </p>
-              </div>
-            </div>
+        <div className="about-reveal relative mx-auto max-w-5xl px-2 py-10 md:px-8 md:py-14 lg:px-12">
+          <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-cyan-400/10 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-teal-400/10 blur-3xl" />
+          <span className="font-changa-one pointer-events-none absolute -right-1 top-0 text-[9rem] leading-none text-teal-300/[0.06] md:text-[14rem]">
+            “
+          </span>
+
+          <div className="relative mb-6 flex items-center gap-4">
+            <span className="h-px w-12 bg-gradient-to-r from-teal-300 to-cyan-300 md:w-20" />
+            <span className="text-xs font-semibold uppercase tracking-[0.35em] text-teal-200/70">
+              Our story, in one thought
+            </span>
           </div>
 
-          {/* Company Description */}
-          <div className="text-center mb-16">
-            <p className="text-lg lg:text-xl text-gray-300 font-light leading-relaxed mb-6">
-              PRASADIKA AI is a visionary AI company focused on building original AI products, smart systems, and next-generation solutions. We don't just adapt technology—we create it.
-            </p>
-            <p className="text-lg lg:text-xl text-gray-400 font-light leading-relaxed">
-              Our team combines deep technical expertise with product-led thinking to deliver intelligent solutions that are scalable, reliable, and designed for real-world impact.
-            </p>
-          </div>
-
-          {/* Highlights Grid */}
-          <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
-            {highlights.map((item, index) => (
-              <div
-                key={index}
-                className="group bg-slate-900/40 backdrop-blur-sm border border-teal-500/10 rounded-xl p-6 hover:border-teal-500/30 transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:shadow-teal-500/20"
-              >
-                <div className="w-14 h-14 bg-gradient-to-br from-teal-500/20 to-teal-600/20 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                  <item.icon className="w-7 h-7 text-teal-400" />
-                </div>
-                <h4 className="text-xl font-light text-white mb-3">{item.title}</h4>
-                <p className="text-gray-400 font-light leading-relaxed">{item.description}</p>
-              </div>
-            ))}
-          </div>
+          <p className="relative text-xl font-light leading-[1.75] text-gray-300 md:text-2xl md:leading-[1.8] lg:text-[1.75rem]">
+            At{' '}
+            <span className="font-changa-one text-3xl text-white md:text-4xl">Prasadika AI</span>, we turn the
+            complexity of artificial intelligence into{' '}
+            <span className="relative whitespace-nowrap font-medium text-teal-200">
+              intelligent momentum
+              <span className="absolute -bottom-1 left-0 h-px w-full bg-gradient-to-r from-teal-300 via-cyan-300 to-transparent" />
+            </span>{' '}
+            for modern businesses—crafting{' '}
+            <span className="font-changa-one text-2xl text-cyan-200 md:text-3xl">AI agents</span>, seamless
+            automation workflows, modern websites, and intelligent digital systems that make everyday work feel
+            faster, easier, and remarkably more efficient. Because we believe powerful technology should never feel
+            complicated; it should arrive as something{' '}
+            <span className="rounded-full border border-teal-200/20 bg-teal-300/10 px-3 py-1 font-medium text-teal-200">
+              simple
+            </span>
+            , feel genuinely{' '}
+            <span className="rounded-full border border-cyan-200/20 bg-cyan-300/10 px-3 py-1 font-medium text-cyan-100">
+              practical
+            </span>
+            , and become a{' '}
+            <span className="font-changa-one bg-gradient-to-r from-white via-teal-100 to-cyan-300 bg-clip-text text-2xl text-transparent md:text-3xl">
+              powerful solution
+            </span>{' '}
+            shaped around real business needs.
+          </p>
         </div>
+
       </div>
     </section>
   );

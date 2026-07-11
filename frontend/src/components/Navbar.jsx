@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
-import { Button } from './ui/button';
+import { ArrowUpRight, House, Info, Mail, Menu, Package, Wrench, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 
 export const Navbar = () => {
@@ -16,109 +15,117 @@ export const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close menu on route change
   useEffect(() => {
     setIsMobileMenuOpen(false);
   }, [location.pathname]);
 
   const navItems = [
-    { name: 'Home', path: '/' },
-    { name: 'Products', path: '/products' },
-    { name: 'Services', path: '/services' },
-    { name: 'FAQ', path: '/faq' },
-    { name: 'Contact', path: '/contact' },
+    { name: 'Home', path: '/', icon: House },
+    { name: 'About Us', path: '/about', icon: Info },
+    { name: 'Services', path: '/services', icon: Wrench },
+    { name: 'Products', path: '/products', icon: Package },
   ];
+  const contactPath = '/contact';
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled || isMobileMenuOpen
-          ? 'bg-slate-950/95 backdrop-blur-xl border-b border-teal-500/10 shadow-lg shadow-teal-500/5'
-          : 'bg-transparent'
+      className={`fixed left-0 right-0 top-0 z-50 bg-transparent transition-all duration-300 ${
+        isScrolled || isMobileMenuOpen ? 'py-3' : 'py-5'
       }`}
     >
-      {/* Top bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 sm:gap-3 group min-w-0 max-w-[70%] sm:max-w-none">
+      <div
+        className={`pointer-events-none absolute left-1/2 top-0 h-28 w-[94%] max-w-7xl -translate-x-1/2 bg-[radial-gradient(ellipse_at_top,rgba(45,212,191,0.2),transparent_68%)] blur-xl transition-opacity duration-500 ${
+          isScrolled || isMobileMenuOpen ? 'opacity-100' : 'opacity-60'
+        }`}
+      />
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid min-h-16 grid-cols-[auto_auto] items-center gap-3 lg:grid-cols-[minmax(0,0.9fr)_auto_minmax(0,0.9fr)]">
+          <Link to="/" className="group flex min-w-0 items-center">
             <img
               src="https://customer-assets.emergentagent.com/job_ai-innovation-hub-25/artifacts/lt3n1lbj_image.png"
               alt="PRASADIKA AI Logo"
-              className="h-10 w-10 sm:h-12 sm:w-12 lg:h-16 lg:w-16 transition-transform duration-300 group-hover:scale-105 shrink-0"
+              className="h-28 w-28 translate-y-4 shrink-0 drop-shadow-[0_0_12px_rgba(94,234,212,0.28)] transition-all duration-300 group-hover:scale-105 group-hover:drop-shadow-[0_0_20px_rgba(94,234,212,0.6)] sm:h-32 sm:w-32 lg:h-40 lg:w-40"
             />
-            <span className="text-sm sm:text-lg lg:text-xl font-light text-white whitespace-nowrap">
-              PRASADIKA AI
-            </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-1">
+          <div className="relative hidden items-center gap-1 rounded-2xl border border-white/10 bg-slate-950/48 p-1.5 shadow-[0_0_40px_rgba(45,212,191,0.14),0_20px_45px_rgba(0,0,0,0.28)] backdrop-blur-2xl ring-1 ring-teal-300/10 lg:flex">
             {navItems.map((item) => (
               <Link
                 key={item.name}
                 to={item.path}
-                className={`px-4 py-2 text-sm font-light transition-all duration-200 hover:-translate-y-0.5 relative group ${
-                  location.pathname === item.path ? 'text-teal-400' : 'text-gray-300 hover:text-teal-400'
+                className={`group relative min-w-28 overflow-hidden rounded-xl px-4 py-3 text-center transition-all duration-300 hover:-translate-y-0.5 ${
+                  location.pathname === item.path
+                    ? 'border border-teal-200/30 bg-teal-300/12 text-teal-50 shadow-[0_0_26px_rgba(45,212,191,0.16)]'
+                    : 'border border-transparent text-slate-300 hover:border-white/10 hover:bg-white/[0.045] hover:text-teal-100'
                 }`}
               >
-                {item.name}
-                <span className={`absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-teal-400 to-teal-600 transition-all duration-300 ${
-                  location.pathname === item.path ? 'w-full' : 'w-0 group-hover:w-full'
-                }`}></span>
+                <span className="relative z-10 mx-auto grid h-6 w-6 place-items-center rounded-lg border border-teal-200/15 bg-slate-950/45 text-teal-100/55 transition-colors duration-300 group-hover:text-teal-100">
+                  <item.icon className="h-3.5 w-3.5" />
+                </span>
+                <span className="relative z-10 mt-1 block text-sm font-light">{item.name}</span>
+                <span
+                  className={`absolute inset-x-3 bottom-2 h-px rounded-full bg-gradient-to-r from-teal-300 to-cyan-200 transition-all duration-300 ${
+                    location.pathname === item.path ? 'opacity-100' : 'opacity-0 group-hover:opacity-70'
+                  }`}
+                />
               </Link>
             ))}
           </div>
 
-          {/* CTA Button — Desktop */}
-          <div className="hidden lg:block">
-            <Link to="/contact">
-              <Button className="bg-gradient-to-r from-teal-500 to-teal-700 hover:from-teal-400 hover:to-teal-600 text-white font-normal px-6 py-2 rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-teal-500/50">
-                Get Started
-              </Button>
+          <div className="hidden justify-end lg:flex">
+            <Link
+              to={contactPath}
+              className={`group relative inline-flex items-center gap-3 overflow-hidden rounded-2xl border px-5 py-4 text-sm font-normal uppercase tracking-[0.2em] shadow-[0_0_30px_rgba(20,184,166,0.16)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 ${
+                location.pathname === contactPath
+                  ? 'border-teal-100/55 bg-teal-300/18 text-teal-50'
+                  : 'border-teal-200/25 bg-slate-950/45 text-teal-50 hover:border-teal-100/60 hover:bg-teal-300/12'
+              }`}
+            >
+              <span className="absolute inset-0 translate-x-[-110%] bg-gradient-to-r from-transparent via-white/12 to-transparent transition-transform duration-700 group-hover:translate-x-[110%]" />
+              <span className="relative">Contact</span>
+              <ArrowUpRight className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
             </Link>
           </div>
 
-          {/* Hamburger Button — Mobile */}
           <button
             aria-label="Toggle menu"
-            className="lg:hidden p-2 rounded-lg text-gray-100 bg-slate-900/60 border border-teal-500/20 hover:text-teal-400 hover:bg-teal-500/10 transition-all duration-200 flex-shrink-0 shadow-sm"
+            aria-expanded={isMobileMenuOpen}
+            className="justify-self-end rounded-2xl border border-teal-200/20 bg-slate-950/60 p-3 text-gray-100 shadow-[0_0_24px_rgba(45,212,191,0.16)] backdrop-blur-xl transition-all duration-200 hover:bg-teal-500/10 hover:text-teal-200 hover:shadow-[0_0_28px_rgba(45,212,191,0.28)] lg:hidden"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
-            {isMobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
+            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Dropdown — full width, slides in */}
       <div
-        className={`lg:hidden overflow-hidden transition-all duration-300 ease-in-out ${
+        className={`overflow-hidden transition-all duration-300 ease-in-out lg:hidden ${
           isMobileMenuOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
-        <div className="bg-slate-950 border-t border-teal-500/15 px-6 py-4 flex flex-col space-y-1">
-          {navItems.map((item) => (
-            <Link
-              key={item.name}
-              to={item.path}
-              onClick={() => setIsMobileMenuOpen(false)}
-              className={`px-4 py-3 text-base font-light rounded-xl transition-all duration-200 ${
-                location.pathname === item.path
-                  ? 'text-teal-400 bg-teal-500/10 border border-teal-500/20'
-                  : 'text-gray-200 hover:text-teal-400 hover:bg-teal-500/8'
-              }`}
-            >
-              {item.name}
-            </Link>
-          ))}
-
-          {/* CTA — Mobile */}
-          <div className="pt-3 pb-1">
-            <Link to="/contact" onClick={() => setIsMobileMenuOpen(false)}>
-              <Button className="w-full bg-gradient-to-r from-teal-500 to-teal-700 hover:from-teal-400 hover:to-teal-600 text-white font-normal py-3 rounded-xl transition-all duration-300">
-                Get Started
-              </Button>
-            </Link>
+        <div className="mx-4 mt-3 overflow-hidden rounded-3xl border border-teal-200/15 bg-slate-950/78 p-3 shadow-[0_0_35px_rgba(45,212,191,0.18),0_24px_55px_rgba(0,0,0,0.35)] backdrop-blur-2xl ring-1 ring-teal-300/15">
+          <div className="grid gap-2">
+            {[...navItems, { name: 'Contact Us', path: contactPath, icon: Mail }].map((item) => (
+              <Link
+                key={item.name}
+                to={item.path}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`group flex items-center justify-between rounded-2xl border px-4 py-4 transition-all duration-200 ${
+                  location.pathname === item.path
+                    ? 'border-teal-200/35 bg-teal-500/12 text-teal-100'
+                    : 'border-white/10 bg-white/[0.025] text-gray-200 hover:border-teal-200/25 hover:bg-teal-500/10 hover:text-teal-100'
+                }`}
+              >
+                <span className="flex items-center gap-3">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl border border-teal-200/15 bg-slate-950/45 text-teal-100/60">
+                    <item.icon className="h-5 w-5" />
+                  </span>
+                  <span className="mt-1 block text-base font-light">{item.name}</span>
+                </span>
+                <ArrowUpRight className="h-4 w-4 text-teal-100/60 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" />
+              </Link>
+            ))}
           </div>
         </div>
       </div>

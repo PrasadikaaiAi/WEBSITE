@@ -99,7 +99,7 @@ export const TestimonialsSection = () => {
   const currentTestimonial = testimonials[currentIndex];
 
   return (
-    <section id="testimonials" className="relative py-24 lg:py-32 overflow-hidden">
+    <section id="testimonials" className="relative overflow-hidden pb-24 pt-32 lg:pb-32 lg:pt-40">
       {/* Background */}
       <div className="absolute inset-0 bg-slate-950"></div>
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>

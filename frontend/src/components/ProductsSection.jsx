@@ -1,64 +1,93 @@
 import React from 'react';
-import { Sparkles, Rocket } from 'lucide-react';
+import { ArrowDownRight, Sparkles } from 'lucide-react';
 
 export const ProductsSection = () => {
   return (
-    <section id="products" className="relative py-24 lg:py-32 overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-900/50 to-slate-950"></div>
-      <div className="absolute top-0 right-0 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-teal-600/10 rounded-full blur-3xl"></div>
+    <section
+      id="products"
+      className="relative flex min-h-screen items-center overflow-hidden bg-[#020817] pb-20 pt-32 lg:pb-24 lg:pt-40"
+    >
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_76%_48%,rgba(20,184,166,0.2),transparent_30%),radial-gradient(circle_at_14%_18%,rgba(14,165,233,0.12),transparent_24%),linear-gradient(180deg,rgba(2,8,23,0.25),#020617_92%)]" />
+      <div className="product-scan pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-300/80 to-transparent" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center mb-16 lg:mb-20">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-white mb-6">
-            Our <span className="bg-gradient-to-r from-teal-400 to-teal-300 bg-clip-text text-transparent">Products</span>
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-teal-400 to-teal-600 mx-auto mb-8"></div>
-          <p className="max-w-3xl mx-auto text-lg lg:text-xl text-gray-200 font-light">
-            Cutting-edge AI solutions designed to transform your business
+      <span className="font-changa-one pointer-events-none absolute -left-8 bottom-0 whitespace-nowrap text-[17vw] leading-none text-white/[0.025]">
+        COMING SOON
+      </span>
+
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-14 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-4 lg:px-8">
+        <div className="product-copy-enter relative z-20">
+          <div className="product-text-step mb-7 flex items-center gap-4">
+            <span className="h-px w-12 bg-teal-300" />
+            <span className="text-xs font-semibold uppercase tracking-[0.38em] text-teal-200/70">
+              Prasadika product lab
+            </span>
+          </div>
+
+          <div className="product-text-step relative">
+            <Sparkles
+              className="product-spark absolute -left-2 -top-5 h-7 w-7 text-cyan-300 md:-left-8 md:h-9 md:w-9"
+              aria-hidden="true"
+            />
+            <h1 className="font-changa-one leading-[0.78] tracking-[-0.045em]">
+              <span className="block bg-gradient-to-r from-white via-white to-teal-100 bg-clip-text text-[5.5rem] text-transparent sm:text-[7rem] lg:text-[9rem]">
+                STAY
+              </span>
+              <span className="block text-[5.5rem] text-transparent [-webkit-text-stroke:2px_rgba(94,234,212,0.9)] sm:text-[7rem] lg:text-[9rem]">
+                TUNED
+              </span>
+            </h1>
+            <span className="font-changa-one absolute -right-2 bottom-1 text-6xl text-teal-300 sm:right-3 sm:text-8xl lg:-right-3 lg:text-9xl">
+              !
+            </span>
+          </div>
+
+          <p className="product-text-step mt-9 max-w-lg text-lg font-light leading-relaxed text-slate-300 md:text-xl">
+            Something intelligent is taking shape behind the scenes. We are building original AI products designed
+            to turn ambitious ideas into useful, everyday experiences.
           </p>
-        </div>
 
-        {/* Coming Soon Content */}
-        <div className="max-w-4xl mx-auto">
-          <div className="relative bg-slate-800/70 backdrop-blur-xl border border-teal-500/30 rounded-3xl p-12 lg:p-16 text-center hover:border-teal-500/60 transition-all duration-500 hover:shadow-2xl hover:shadow-teal-500/20">
-            {/* Background Glow */}
-            <div className="absolute inset-0 bg-gradient-to-br from-teal-500/8 via-transparent to-teal-600/8 rounded-3xl"></div>
-
-            {/* Icons */}
-            <div className="relative z-10 flex justify-center mb-8">
-              <div className="relative">
-                <div className="w-24 h-24 bg-gradient-to-br from-teal-500/30 to-teal-600/30 rounded-full flex items-center justify-center animate-pulse">
-                  <Rocket className="w-12 h-12 text-teal-300" />
-                </div>
-                <div className="absolute -top-2 -right-2 w-8 h-8 bg-gradient-to-br from-teal-400 to-teal-600 rounded-full flex items-center justify-center">
-                  <Sparkles className="w-5 h-5 text-white" />
-                </div>
-              </div>
+          <div className="product-text-step mt-9 flex flex-wrap items-center gap-5">
+            <div className="flex items-center gap-3 rounded-full border border-teal-200/20 bg-teal-300/[0.07] px-5 py-3 backdrop-blur-md">
+              <span className="relative flex h-3 w-3">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-300 opacity-70" />
+                <span className="relative inline-flex h-3 w-3 rounded-full bg-teal-300" />
+              </span>
+              <span className="text-xs font-semibold uppercase tracking-[0.24em] text-teal-100">
+                In development
+              </span>
             </div>
 
-            {/* Content */}
-            <div className="relative z-10 space-y-6">
-              <h3 className="text-3xl md:text-4xl lg:text-5xl font-light text-white mb-4">
-                Stay Tuned!
-              </h3>
-              <p className="text-xl md:text-2xl text-teal-300 font-light mb-6">
-                We're bringing something interesting
-              </p>
-              <p className="max-w-2xl mx-auto text-lg text-gray-200 font-light leading-relaxed">
-                Our team is building innovative AI solutions designed to transform the way you work. Exciting new products are coming soon.
-              </p>
-
-              {/* Decorative Elements */}
-              <div className="flex justify-center items-center space-x-2 pt-8">
-                <div className="w-2 h-2 bg-teal-400 rounded-full animate-pulse"></div>
-                <div className="w-2 h-2 bg-teal-400 rounded-full animate-pulse" style={{ animationDelay: '0.2s' }}></div>
-                <div className="w-2 h-2 bg-teal-400 rounded-full animate-pulse" style={{ animationDelay: '0.4s' }}></div>
-              </div>
+            <div className="flex items-center gap-2 text-sm text-slate-400">
+              <span>Next signal incoming</span>
+              <ArrowDownRight className="h-4 w-4 text-teal-300" aria-hidden="true" />
             </div>
           </div>
+        </div>
+
+        <div className="product-stage-enter relative mx-auto flex w-full max-w-2xl items-center justify-center">
+          <div className="product-orbit absolute h-[72%] w-[72%] rounded-full border border-dashed border-teal-200/20" />
+          <div className="absolute h-[55%] w-[55%] rounded-full border border-cyan-200/10" />
+          <div className="absolute h-[68%] w-[68%] rounded-full bg-teal-400/10 blur-3xl" />
+
+          <span className="product-orbit-dot absolute left-[8%] top-[25%] h-3 w-3 rounded-full bg-teal-300 shadow-[0_0_22px_rgba(94,234,212,0.9)]" />
+          <span className="product-orbit-dot-reverse absolute bottom-[19%] right-[9%] h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_18px_rgba(103,232,249,0.9)]" />
+
+          <img
+            src="/images/product-stay-tuned-character.png"
+            alt="Friendly AI character holding a Stay Tuned sign"
+            className="product-character relative z-10 w-full max-w-[42rem] object-contain drop-shadow-[0_42px_55px_rgba(0,0,0,0.55)]"
+          />
+        </div>
+      </div>
+
+      <div className="absolute bottom-0 left-0 right-0 z-20 overflow-hidden border-y border-teal-200/10 bg-teal-300/[0.035] py-3 backdrop-blur-sm">
+        <div className="product-ticker font-changa-one flex w-max items-center gap-7 whitespace-nowrap text-sm tracking-[0.22em] text-teal-100/55">
+          <span>ORIGINAL AI PRODUCTS</span><span className="text-teal-300">✦</span>
+          <span>BUILT WITH PURPOSE</span><span className="text-teal-300">✦</span>
+          <span>LAUNCHING SOON</span><span className="text-teal-300">✦</span>
+          <span>ORIGINAL AI PRODUCTS</span><span className="text-teal-300">✦</span>
+          <span>BUILT WITH PURPOSE</span><span className="text-teal-300">✦</span>
+          <span>LAUNCHING SOON</span><span className="text-teal-300">✦</span>
         </div>
       </div>
     </section>

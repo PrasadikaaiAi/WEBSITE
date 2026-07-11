@@ -42,7 +42,7 @@ export const WhyChooseUsSection = () => {
   ];
 
   return (
-    <section id="why-choose-us" className="relative py-24 lg:py-32 overflow-hidden">
+    <section id="why-choose-us" className="relative overflow-hidden pb-24 pt-32 lg:pb-32 lg:pt-40">
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-900/50 to-slate-950"></div>
       <div className="absolute top-1/3 -right-48 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl"></div>

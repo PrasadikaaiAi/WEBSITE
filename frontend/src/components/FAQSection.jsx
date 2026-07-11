@@ -35,7 +35,7 @@ export const FAQSection = () => {
   ];
 
   return (
-    <section id="faq" className="relative py-24 lg:py-32 overflow-hidden">
+    <section id="faq" className="relative overflow-hidden pb-24 pt-32 lg:pb-32 lg:pt-40">
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-900/50 to-slate-950"></div>
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>

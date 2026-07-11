@@ -7,9 +7,7 @@ export const WhyChooseUsPage = () => {
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-950 via-teal-950/20 to-slate-950">
       <Navbar />
-      <div className="pt-20">
-        <WhyChooseUsSection />
-      </div>
+      <WhyChooseUsSection />
       <Footer />
     </div>
   );

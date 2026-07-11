@@ -53,6 +53,25 @@
   animation: spin-slow 20s linear infinite;
 }
 
+@keyframes whatsapp-pop {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.03);
+  }
+}
+
+.whatsapp-chat-button {
+  animation: whatsapp-pop 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-chat-button {
+    animation: none;
+  }
+}
+
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;

@@ -3,15 +3,17 @@
   <url>
     <loc>https://prasadikaai.com/</loc>
   </url>
+  <!-- About Us -->
+  <url>
+    <loc>https://prasadikaai.com/about</loc>
+  </url>
   <url>
     <loc>https://prasadikaai.com/products</loc>
   </url>
   <url>
     <loc>https://prasadikaai.com/services</loc>
   </url>
-  <url>
-    <loc>https://prasadikaai.com/faq</loc>
-  </url>
+  <!-- Contact Us -->
   <url>
     <loc>https://prasadikaai.com/contact</loc>
   </url>

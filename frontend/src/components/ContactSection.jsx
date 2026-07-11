@@ -1,37 +1,38 @@
 import React, { useState } from 'react';
+import {
+  Send,
+  ShieldCheck,
+} from 'lucide-react';
+import { toast } from 'sonner';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
-import { Mail, Phone, MapPin, Send, Linkedin, Twitter, Instagram, Youtube } from 'lucide-react';
-import { toast } from 'sonner';
 
 export const ContactSection = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     company: '',
-    message: ''
+    message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    // Validation
+
     if (!formData.name || !formData.email || !formData.message) {
       toast.error('Please fill in all required fields');
       return;
     }
 
-    // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(formData.email)) {
       toast.error('Please enter a valid email address');
@@ -41,25 +42,21 @@ export const ContactSection = () => {
     setIsSubmitting(true);
 
     try {
-      // Submit to Google Apps Script
-      const response = await fetch('https://script.google.com/macros/s/AKfycbzdB42_VBHOf20xkBdgp1EMr9dHXZt-mVRSqYh8DIudtLFTDSfuCUMdOKATawGrFjmyCw/exec', {
+      await fetch('https://script.google.com/macros/s/AKfycbzdB42_VBHOf20xkBdgp1EMr9dHXZt-mVRSqYh8DIudtLFTDSfuCUMdOKATawGrFjmyCw/exec', {
         method: 'POST',
-        mode: 'no-cors', // Important for Google Apps Script
+        mode: 'no-cors',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(formData),
       });
 
-      // With no-cors mode, we can't read the response, so we assume success if no error is thrown
       toast.success('Thank you! Your message has been sent successfully. We\'ll get back to you soon.');
-      
-      // Reset form
       setFormData({
         name: '',
         email: '',
         company: '',
-        message: ''
+        message: '',
       });
     } catch (error) {
       console.error('Form submission error:', error);
@@ -69,102 +66,86 @@ export const ContactSection = () => {
     }
   };
 
-  const contactInfo = [
-    {
-      icon: Mail,
-      label: 'Email',
-      value: 'prasadikaai@gmail.com',
-      href: 'mailto:prasadikaai@gmail.com'
-    },
-    {
-      icon: Phone,
-      label: 'Phone',
-      value: '+91-93528 34013',
-      href: 'tel:+919352834013'
-    },
-    {
-      icon: MapPin,
-      label: 'Location',
-      value: 'New Delhi, India',
-      href: null
-    }
-  ];
-
-  const socialLinks = [
-    {
-      icon: Linkedin,
-      label: 'LinkedIn',
-      href: 'https://www.linkedin.com/company/prasadika-ai/'
-    },
-    {
-      icon: Twitter,
-      label: 'X (Twitter)',
-      href: 'https://x.com/PrasadikaAi'
-    },
-    {
-      icon: Instagram,
-      label: 'Instagram',
-      href: 'https://www.instagram.com/prasadikaai/'
-    }
-  ];
-
   return (
-    <section id="contact" className="relative py-24 lg:py-32 overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-900/50 to-slate-950"></div>
-      <div className="absolute top-1/4 left-0 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-teal-600/10 rounded-full blur-3xl"></div>
+    <section id="contact" className="relative overflow-hidden bg-slate-950 pb-24 pt-32 lg:pb-32 lg:pt-40">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(20,184,166,0.18),transparent_28%),radial-gradient(circle_at_80%_30%,rgba(14,165,233,0.12),transparent_28%),linear-gradient(180deg,rgba(2,6,23,0.42),#020617_86%)]" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center mb-16 lg:mb-20">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-white mb-6">
-            Let's Build the Future <span className="bg-gradient-to-r from-teal-400 to-teal-300 bg-clip-text text-transparent">with AI</span>
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-teal-400 to-teal-600 mx-auto mb-8"></div>
-          <p className="max-w-2xl mx-auto text-lg lg:text-xl text-gray-200 font-light">
-            Get in touch with our team to discuss how PRASADIKA AI can transform your business
-          </p>
+      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="max-w-4xl">
+          <div className="contact-intro">
+            <h1 className="font-changa-one max-w-4xl text-5xl text-white md:text-6xl lg:text-7xl">
+              Start a project{' '}
+              <span className="bg-gradient-to-r from-teal-300 via-cyan-200 to-teal-300 bg-clip-text text-transparent">
+                signal
+              </span>
+            </h1>
+
+            <p className="mt-7 max-w-2xl text-lg font-light leading-relaxed text-gray-200 md:text-xl">
+              Tell us what you want to build, automate, or launch. We will help shape it into a practical AI product, smart workflow, or high-performing website.
+            </p>
+
+          </div>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
-          {/* Contact Form */}
-          <div className="bg-slate-800/70 backdrop-blur-xl border border-teal-500/25 rounded-2xl p-8 lg:p-10 hover:border-teal-500/50 transition-all duration-500">
-            <form onSubmit={handleSubmit} className="space-y-6">
+        <div className="mt-14 grid gap-8 lg:grid-cols-[0.88fr_1.12fr]">
+          <div className="contact-form-enter relative overflow-hidden rounded-lg border border-teal-200/40 bg-slate-900/55 p-6 shadow-[0_0_30px_rgba(94,234,212,0.28),0_0_86px_rgba(20,184,166,0.22),0_0_130px_rgba(14,165,233,0.14),0_28px_70px_rgba(0,0,0,0.42)] backdrop-blur-2xl md:p-8 lg:order-2 lg:p-10">
+            <div
+              className="pointer-events-none absolute -inset-8 bg-[radial-gradient(ellipse_at_center,rgba(94,234,212,0.18),rgba(14,165,233,0.1)_42%,transparent_72%)] blur-2xl"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute -inset-px rounded-lg ring-1 ring-inset ring-teal-100/35 shadow-[inset_0_0_42px_rgba(94,234,212,0.14),0_0_34px_rgba(94,234,212,0.2)]"
+              aria-hidden="true"
+            />
+            <div className="absolute right-0 top-0 h-40 w-40 rounded-bl-full border-b border-l border-teal-200/10 bg-teal-300/5" />
+            <div className="relative z-10 mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
-                <label htmlFor="name" className="block text-sm font-light text-gray-300 mb-2">
-                  Name *
-                </label>
-                <Input
-                  id="name"
-                  name="name"
-                  type="text"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Your full name"
-                  className="bg-slate-800/50 border-teal-500/20 focus:border-teal-400 text-white placeholder:text-gray-500 rounded-lg"
-                  required
-                />
+                <p className="text-sm font-light uppercase tracking-[0.28em] text-teal-100/65">Project brief</p>
+                <h2 className="mt-3 text-3xl font-light text-white md:text-4xl">Send the signal</h2>
+              </div>
+              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-teal-300/20 bg-slate-950/45 px-4 py-2 text-sm font-light text-teal-100">
+                <ShieldCheck className="h-4 w-4" />
+                Private by default
+              </div>
+            </div>
+
+            <form onSubmit={handleSubmit} className="relative z-10 space-y-6">
+              <div className="contact-field-enter grid gap-5 md:grid-cols-2">
+                <div>
+                  <label htmlFor="name" className="mb-2 block text-sm font-light text-gray-300">
+                    Name *
+                  </label>
+                  <Input
+                    id="name"
+                    name="name"
+                    type="text"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Your full name"
+                    className="h-12 rounded-lg border-teal-300/15 bg-slate-950/55 text-white placeholder:text-gray-500 focus:border-teal-300"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="email" className="mb-2 block text-sm font-light text-gray-300">
+                    Email *
+                  </label>
+                  <Input
+                    id="email"
+                    name="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="you@example.com"
+                    className="h-12 rounded-lg border-teal-300/15 bg-slate-950/55 text-white placeholder:text-gray-500 focus:border-teal-300"
+                    required
+                  />
+                </div>
               </div>
 
-              <div>
-                <label htmlFor="email" className="block text-sm font-light text-gray-300 mb-2">
-                  Email *
-                </label>
-                <Input
-                  id="email"
-                  name="email"
-                  type="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="your.email@example.com"
-                  className="bg-slate-800/50 border-teal-500/20 focus:border-teal-400 text-white placeholder:text-gray-500 rounded-lg"
-                  required
-                />
-              </div>
-
-              <div>
-                <label htmlFor="company" className="block text-sm font-light text-gray-300 mb-2">
+              <div className="contact-field-enter">
+                <label htmlFor="company" className="mb-2 block text-sm font-light text-gray-300">
                   Company
                 </label>
                 <Input
@@ -173,13 +154,13 @@ export const ContactSection = () => {
                   type="text"
                   value={formData.company}
                   onChange={handleChange}
-                  placeholder="Your company name"
-                  className="bg-slate-800/50 border-teal-500/20 focus:border-teal-400 text-white placeholder:text-gray-500 rounded-lg"
+                  placeholder="Company or project name"
+                  className="h-12 rounded-lg border-teal-300/15 bg-slate-950/55 text-white placeholder:text-gray-500 focus:border-teal-300"
                 />
               </div>
 
-              <div>
-                <label htmlFor="message" className="block text-sm font-light text-gray-300 mb-2">
+              <div className="contact-field-enter">
+                <label htmlFor="message" className="mb-2 block text-sm font-light text-gray-300">
                   Message *
                 </label>
                 <Textarea
@@ -187,9 +168,9 @@ export const ContactSection = () => {
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="Tell us about your project and how we can help..."
-                  rows={5}
-                  className="bg-slate-700/60 border-teal-500/25 focus:border-teal-400 text-white placeholder:text-gray-400 rounded-lg resize-none"
+                  placeholder="Tell us what you want to build, improve, or automate..."
+                  rows={6}
+                  className="resize-none rounded-lg border-teal-300/15 bg-slate-950/55 text-white placeholder:text-gray-500 focus:border-teal-300"
                   required
                 />
               </div>
@@ -197,78 +178,51 @@ export const ContactSection = () => {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-gradient-to-r from-teal-500 to-teal-700 hover:from-teal-400 hover:to-teal-600 text-white font-normal py-6 rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-teal-500/50 group disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                className="contact-field-enter group w-full rounded-lg bg-gradient-to-r from-teal-500 to-cyan-600 py-6 text-base font-normal text-white transition-all duration-300 hover:-translate-y-1 hover:from-teal-400 hover:to-cyan-500 hover:shadow-2xl hover:shadow-cyan-500/25 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
               >
                 {isSubmitting ? 'Sending...' : 'Send Message'}
-                <Send className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
+                <Send className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
               </Button>
             </form>
           </div>
 
-          {/* Contact Information */}
-          <div className="space-y-8">
-            <div className="bg-slate-800/70 backdrop-blur-xl border border-teal-500/25 rounded-2xl p-8 lg:p-10 hover:border-teal-500/50 transition-all duration-500">
-              <h3 className="text-2xl font-light text-white mb-6">Contact Us</h3>
-              <div className="space-y-6">
-                {/* Email */}
-                <div className="flex items-start space-x-4 group">
-                  <div className="w-12 h-12 bg-gradient-to-br from-teal-500/20 to-teal-600/20 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
-                    <Mail className="w-6 h-6 text-teal-400" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-light text-gray-400 mb-1">Email</p>
-                    <a href="mailto:prasadikaai@gmail.com" className="text-lg font-light text-white hover:text-teal-400 transition-colors duration-300">
-                      prasadikaai@gmail.com
-                    </a>
-                  </div>
-                </div>
-                {/* Phone */}
-                <div className="flex items-start space-x-4 group">
-                  <div className="w-12 h-12 bg-gradient-to-br from-teal-500/20 to-teal-600/20 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
-                    <Phone className="w-6 h-6 text-teal-400" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-light text-gray-400 mb-1">Phone</p>
-                    <a href="tel:+919352834013" className="text-lg font-light text-white hover:text-teal-400 transition-colors duration-300">
-                      +91-93528 34013
-                    </a>
-                  </div>
-                </div>
-                {/* Location */}
-                <div className="flex items-start space-x-4 group">
-                  <div className="w-12 h-12 bg-gradient-to-br from-teal-500/20 to-teal-600/20 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
-                    <MapPin className="w-6 h-6 text-teal-400" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-light text-gray-400 mb-1">Location</p>
-                    <p className="text-lg font-light text-white">New Delhi, India</p>
-                  </div>
-                </div>
-              </div>
+          <div className="contact-visual-enter relative mx-auto w-full max-w-md lg:max-w-none">
+            <div
+              className="pointer-events-none absolute -inset-7 rounded-2xl bg-[linear-gradient(135deg,rgba(94,234,212,0.24),rgba(14,165,233,0.14),rgba(15,23,42,0.2))] blur-2xl"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute inset-x-8 -bottom-8 h-16 rounded-full bg-cyan-300/28 blur-3xl"
+              aria-hidden="true"
+            />
+            <div className="relative overflow-hidden rounded-lg border border-teal-200/50 bg-slate-950 shadow-[0_0_34px_rgba(94,234,212,0.45),0_0_92px_rgba(20,184,166,0.34),0_0_150px_rgba(14,165,233,0.22),0_28px_70px_rgba(0,0,0,0.48)]">
+              <div
+                className="pointer-events-none absolute -inset-8 bg-[radial-gradient(ellipse_at_center,rgba(94,234,212,0.34),rgba(14,165,233,0.18)_42%,transparent_72%)] blur-2xl"
+                aria-hidden="true"
+              />
+              <div
+                className="pointer-events-none absolute -inset-px z-10 rounded-lg ring-1 ring-inset ring-teal-100/45 shadow-[inset_0_0_44px_rgba(94,234,212,0.24),0_0_38px_rgba(94,234,212,0.28)]"
+                aria-hidden="true"
+              />
+              <video
+                className="aspect-[9/16] h-full w-full object-cover"
+                src="/videos/logo-motion.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                aria-label="PRASADIKA AI logo animation"
+              />
+              <div
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_28%,rgba(20,184,166,0.14),transparent_34%),linear-gradient(180deg,rgba(2,6,23,0.2),rgba(2,6,23,0.48)),linear-gradient(90deg,rgba(2,6,23,0.28),transparent_36%,transparent_64%,rgba(2,6,23,0.3))] mix-blend-multiply"
+                aria-hidden="true"
+              />
+              <div
+                className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.08),transparent_32%,rgba(94,234,212,0.07)_52%,transparent_72%)]"
+                aria-hidden="true"
+              />
             </div>
-
-            <div className="bg-slate-800/70 backdrop-blur-xl border border-teal-500/25 rounded-2xl p-8 lg:p-10 hover:border-teal-500/50 transition-all duration-500">
-              <h3 className="text-2xl font-light text-white mb-4">Connect With Us</h3>
-              <p className="text-gray-300 font-light mb-6">
-                Follow PRASADIKA AI for updates, insights, and product news.
-              </p>
-              <div className="flex flex-wrap gap-4">
-                {socialLinks.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    aria-label={social.label}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-12 h-12 bg-slate-900/50 border border-teal-500/20 rounded-lg flex items-center justify-center hover:bg-teal-500/10 hover:border-teal-400 transition-all duration-300 hover:scale-110 group"
-                  >
-                    <social.icon className="w-5 h-5 text-gray-400 group-hover:text-teal-400 transition-colors duration-300" />
-                  </a>
-                ))}
-              </div>
-            </div>
-
-
           </div>
         </div>
       </div>
