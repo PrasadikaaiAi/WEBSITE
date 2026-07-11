@@ -1,0 +1,10 @@
+{
+  "name": "prasadika-website",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix frontend start",
+    "install:frontend": "npm --prefix frontend ci"
+  }
+}

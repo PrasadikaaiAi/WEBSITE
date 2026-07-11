@@ -8,7 +8,7 @@ import {
   Phone,
   Twitter,
 } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { WHATSAPP_URL, WhatsAppIcon } from './WhatsAppChatButton';
 
 const LinkedInBrandIcon = ({ className }) => (
@@ -51,8 +51,6 @@ const InstagramBrandIcon = ({ className }) => (
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
-  const location = useLocation();
-  const showWhatsAppLink = location.pathname !== '/contact';
 
   const quickLinks = [
     { name: 'Home', path: '/' },
@@ -97,17 +95,15 @@ export const Footer = () => {
               Start a project
               <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
             </Link>
-            {showWhatsAppLink && (
-              <a
-                href={WHATSAPP_URL}
-                aria-label="Chat with us on WhatsApp"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group grid h-14 w-14 place-items-center rounded-lg border border-emerald-200/35 bg-[#25D366] text-white shadow-[0_0_32px_rgba(37,211,102,0.28)] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-100/70 hover:bg-[#1ebe5d] hover:shadow-[0_0_44px_rgba(37,211,102,0.42)]"
-              >
-                <WhatsAppIcon className="h-7 w-7 transition-transform duration-300 group-hover:scale-110" />
-              </a>
-            )}
+            <a
+              href={WHATSAPP_URL}
+              aria-label="Chat with us on WhatsApp"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group grid h-14 w-14 place-items-center rounded-lg border border-emerald-200/35 bg-[#25D366] text-white shadow-[0_0_32px_rgba(37,211,102,0.28)] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-100/70 hover:bg-[#1ebe5d] hover:shadow-[0_0_44px_rgba(37,211,102,0.42)]"
+            >
+              <WhatsAppIcon className="h-7 w-7 transition-transform duration-300 group-hover:scale-110" />
+            </a>
           </div>
         </div>
 
