@@ -83,7 +83,7 @@ export const Navbar = () => {
               }`}
             >
               <span className="absolute inset-0 translate-x-[-110%] bg-gradient-to-r from-transparent via-white/12 to-transparent transition-transform duration-700 group-hover:translate-x-[110%]" />
-              <span className="relative">Contact</span>
+              <span className="relative">Contact Us</span>
               <ArrowUpRight className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
             </Link>
           </div>
