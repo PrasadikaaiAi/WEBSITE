@@ -108,11 +108,11 @@ export const Footer = () => {
         </div>
 
         <div className="mb-12 grid gap-8 md:grid-cols-2 lg:grid-cols-[1.25fr_0.75fr_1fr_0.75fr]">
-          <div className="group relative overflow-visible rounded-lg border border-white/10 bg-white/[0.025] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal-200/35 hover:bg-teal-300/[0.045] hover:shadow-[0_0_50px_rgba(20,184,166,0.13)] md:pl-24 lg:pl-20 xl:pl-24">
+          <div className="group relative mt-28 overflow-visible rounded-lg border border-white/10 bg-white/[0.025] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal-200/35 hover:bg-teal-300/[0.045] hover:shadow-[0_0_50px_rgba(20,184,166,0.13)] md:mt-0 md:pl-24 lg:pl-20 xl:pl-24">
             <img
               src="/images/footer-character.png"
               alt="PRASADIKA AI assistant character"
-              className="pointer-events-none absolute bottom-0 left-0 z-20 hidden h-64 w-auto -translate-x-[50%] object-contain drop-shadow-[0_28px_45px_rgba(0,0,0,0.58)] md:block lg:h-72 xl:h-80"
+              className="pointer-events-none absolute left-1/2 top-0 z-20 h-44 w-auto -translate-x-1/2 -translate-y-[78%] object-contain drop-shadow-[0_28px_45px_rgba(0,0,0,0.58)] md:bottom-0 md:left-0 md:top-auto md:h-64 md:-translate-x-[50%] md:translate-y-0 lg:h-72 xl:h-80"
             />
             <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-200/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
             <div className="relative z-30 mb-6 flex items-center gap-3">
