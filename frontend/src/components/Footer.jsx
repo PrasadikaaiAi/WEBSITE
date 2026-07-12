@@ -108,9 +108,14 @@ export const Footer = () => {
         </div>
 
         <div className="mb-12 grid gap-8 md:grid-cols-2 lg:grid-cols-[1.25fr_0.75fr_1fr_0.75fr]">
-          <div className="group relative overflow-hidden rounded-lg border border-white/10 bg-white/[0.025] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal-200/35 hover:bg-teal-300/[0.045] hover:shadow-[0_0_50px_rgba(20,184,166,0.13)]">
+          <div className="group relative overflow-visible rounded-lg border border-white/10 bg-white/[0.025] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal-200/35 hover:bg-teal-300/[0.045] hover:shadow-[0_0_50px_rgba(20,184,166,0.13)] md:pl-24 lg:pl-20 xl:pl-24">
+            <img
+              src="/images/footer-character.png"
+              alt="PRASADIKA AI assistant character"
+              className="pointer-events-none absolute bottom-0 left-0 z-20 hidden h-64 w-auto -translate-x-[50%] object-contain drop-shadow-[0_28px_45px_rgba(0,0,0,0.58)] md:block lg:h-72 xl:h-80"
+            />
             <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-200/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-            <div className="mb-6 flex items-center gap-3">
+            <div className="relative z-30 mb-6 flex items-center gap-3">
               <img
                 src="/images/prasadika-splash-logo.png"
                 alt="PRASADIKA AI Logo"
@@ -118,10 +123,10 @@ export const Footer = () => {
               />
               <span className="text-2xl font-light text-white">PRASADIKA AI</span>
             </div>
-            <p className="max-w-md text-sm font-light leading-relaxed text-slate-300 md:text-base">
+            <p className="relative z-30 max-w-md text-sm font-light leading-relaxed text-slate-300 md:text-base">
               Building intelligent products for the future. PRASADIKA AI develops original AI solutions that transform businesses and shape tomorrow's technology.
             </p>
-            <div className="mt-6 flex items-center gap-3 text-xs font-light uppercase tracking-[0.24em] text-teal-100/55">
+            <div className="relative z-30 mt-6 flex items-center gap-3 text-xs font-light uppercase tracking-[0.24em] text-teal-100/55">
               <span className="h-2 w-2 rounded-full bg-teal-300 shadow-[0_0_16px_rgba(94,234,212,0.75)]" />
               Intelligent systems studio
             </div>
@@ -193,6 +198,7 @@ export const Footer = () => {
               })}
             </div>
           </div>
+
         </div>
 
         <div className="border-t border-white/10 pt-8">
