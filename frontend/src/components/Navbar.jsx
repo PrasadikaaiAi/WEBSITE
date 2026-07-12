@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { ArrowUpRight, House, Info, Mail, Menu, Package, Wrench, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 
-export const Navbar = () => {
+export const Navbar = ({ logoSrc = '/images/prasadika-home-logo.png' }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
@@ -40,16 +40,16 @@ export const Navbar = () => {
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid min-h-16 grid-cols-[auto_auto] items-center gap-3 lg:grid-cols-[minmax(0,0.9fr)_auto_minmax(0,0.9fr)]">
+        <div className="grid min-h-16 grid-cols-[auto_auto] items-center gap-3 xl:grid-cols-[minmax(0,0.9fr)_auto_minmax(0,0.9fr)]">
           <Link to="/" className="group flex min-w-0 items-center">
             <img
-              src="https://customer-assets.emergentagent.com/job_ai-innovation-hub-25/artifacts/lt3n1lbj_image.png"
+              src={logoSrc}
               alt="PRASADIKA AI Logo"
-              className="h-28 w-28 translate-y-4 shrink-0 drop-shadow-[0_0_12px_rgba(94,234,212,0.28)] transition-all duration-300 group-hover:scale-105 group-hover:drop-shadow-[0_0_20px_rgba(94,234,212,0.6)] sm:h-32 sm:w-32 lg:h-40 lg:w-40"
+              className="h-24 w-24 shrink-0 object-contain drop-shadow-[0_0_12px_rgba(94,234,212,0.28)] transition-all duration-300 group-hover:scale-105 group-hover:drop-shadow-[0_0_20px_rgba(94,234,212,0.6)] sm:h-28 sm:w-28 md:h-32 md:w-32 xl:h-40 xl:w-40"
             />
           </Link>
 
-          <div className="relative hidden items-center gap-1 rounded-2xl border border-white/10 bg-slate-950/48 p-1.5 shadow-[0_0_40px_rgba(45,212,191,0.14),0_20px_45px_rgba(0,0,0,0.28)] backdrop-blur-2xl ring-1 ring-teal-300/10 lg:flex">
+          <div className="relative hidden items-center gap-1 rounded-2xl border border-white/10 bg-slate-950/48 p-1.5 shadow-[0_0_40px_rgba(45,212,191,0.14),0_20px_45px_rgba(0,0,0,0.28)] backdrop-blur-2xl ring-1 ring-teal-300/10 xl:flex">
             {navItems.map((item) => (
               <Link
                 key={item.name}
@@ -73,7 +73,7 @@ export const Navbar = () => {
             ))}
           </div>
 
-          <div className="hidden justify-end lg:flex">
+          <div className="hidden justify-end xl:flex">
             <Link
               to={contactPath}
               className={`group relative inline-flex items-center gap-3 overflow-hidden rounded-2xl border px-5 py-4 text-sm font-normal uppercase tracking-[0.2em] shadow-[0_0_30px_rgba(20,184,166,0.16)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 ${
@@ -91,7 +91,7 @@ export const Navbar = () => {
           <button
             aria-label="Toggle menu"
             aria-expanded={isMobileMenuOpen}
-            className="justify-self-end rounded-2xl border border-teal-200/20 bg-slate-950/60 p-3 text-gray-100 shadow-[0_0_24px_rgba(45,212,191,0.16)] backdrop-blur-xl transition-all duration-200 hover:bg-teal-500/10 hover:text-teal-200 hover:shadow-[0_0_28px_rgba(45,212,191,0.28)] lg:hidden"
+            className="justify-self-end rounded-2xl border border-teal-200/20 bg-slate-950/60 p-3 text-gray-100 shadow-[0_0_24px_rgba(45,212,191,0.16)] backdrop-blur-xl transition-all duration-200 hover:bg-teal-500/10 hover:text-teal-200 hover:shadow-[0_0_28px_rgba(45,212,191,0.28)] xl:hidden"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -100,7 +100,7 @@ export const Navbar = () => {
       </div>
 
       <div
-        className={`overflow-hidden transition-all duration-300 ease-in-out lg:hidden ${
+        className={`overflow-hidden transition-all duration-300 ease-in-out xl:hidden ${
           isMobileMenuOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
         }`}
       >

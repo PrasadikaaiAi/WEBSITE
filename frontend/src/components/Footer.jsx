@@ -201,10 +201,16 @@ export const Footer = () => {
               © {currentYear} PRASADIKA AI. All rights reserved.
             </p>
             <div className="flex items-center gap-6">
-              <a href="#" className="text-sm font-light text-slate-400 transition-colors duration-300 hover:text-teal-200">
+              <a
+                href="mailto:prasadikaai@gmail.com?subject=Privacy%20Policy%20Request"
+                className="text-sm font-light text-slate-400 transition-colors duration-300 hover:text-teal-200"
+              >
                 Privacy Policy
               </a>
-              <a href="#" className="text-sm font-light text-slate-400 transition-colors duration-300 hover:text-teal-200">
+              <a
+                href="mailto:prasadikaai@gmail.com?subject=Terms%20of%20Service%20Request"
+                className="text-sm font-light text-slate-400 transition-colors duration-300 hover:text-teal-200"
+              >
                 Terms of Service
               </a>
             </div>

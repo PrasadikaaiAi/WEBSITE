@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   PRASADIKA AI — Job Application Handler (Google Apps Script)
+   PRASADIKA AI — Website Form Handler (Google Apps Script)
    
    SETUP:
    1. Paste your Google Sheet ID below
@@ -12,12 +12,59 @@
 var SHEET_ID  = '10RCbn-FVdYlAdO2og5YPDE09WXlwxzoN-4c4rwnI4F0';
 var SHEET_TAB = 'Sheet1';  // change if your sheet tab has a different name
 
-/* ─── POST handler — receives form submissions ─── */
+/* ─── POST handler — receives contact and career form submissions ─── */
 function doPost(e) {
   try {
-    // Parse JSON body (sent from frontend via fetch with JSON.stringify)
-    var data = JSON.parse(e.postData.contents);
+    if (!e || !e.postData || !e.postData.contents) {
+      throw new Error('Missing request body');
+    }
 
+    var data = JSON.parse(e.postData.contents);
+    var submissionType = data.type || data.formType || 'career';
+
+    if (submissionType === 'contact') {
+      return handleContactSubmission(data);
+    }
+
+    return handleCareerSubmission(data);
+
+  } catch (err) {
+    Logger.log('ERROR: ' + err.toString());
+    Logger.log('Post Data: ' + (e && e.postData ? e.postData.contents : 'no postData'));
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function handleContactSubmission(data) {
+  var name    = data.name    || '';
+  var email   = data.email   || '';
+  var company = data.company || '';
+  var message = data.message || '';
+
+  if (!name || !email || !message) {
+    throw new Error('Missing required contact fields');
+  }
+
+  var sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName(SHEET_TAB);
+  sheet.appendRow([
+    new Date(), // A - Timestamp
+    'Contact',  // B - Submission Type
+    '',         // C - Role / Service
+    name,       // D - Name
+    company,    // E - Company / Organization
+    email,      // F - Email Address
+    message     // G - Message / Resume Link
+  ]);
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: 'ok', type: 'contact' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function handleCareerSubmission(data) {
     var role       = data.role       || '';
     var name       = data.name       || '';
     var college    = data.college    || '';
@@ -43,31 +90,23 @@ function doPost(e) {
     // Append row to Google Sheet
     var sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName(SHEET_TAB);
     sheet.appendRow([
-      new Date(),     // A — Timestamp
-      role,           // B — Position (auto-filled)
-      name,           // C — Candidate Name
-      college,        // D — College / University
-      email,          // E — Email Address
-      resumeUrl       // F — Resume Link
+      new Date(), // A - Timestamp
+      'Career',   // B - Submission Type
+      role,       // C - Role / Service
+      name,       // D - Name
+      college,    // E - Company / Organization
+      email,      // F - Email Address
+      resumeUrl   // G - Message / Resume Link
     ]);
 
     return ContentService
-      .createTextOutput(JSON.stringify({ status: 'ok', resumeUrl: resumeUrl }))
+      .createTextOutput(JSON.stringify({ status: 'ok', type: 'career', resumeUrl: resumeUrl }))
       .setMimeType(ContentService.MimeType.JSON);
-
-  } catch (err) {
-    Logger.log('ERROR: ' + err.toString());
-    Logger.log('Post Data: ' + (e && e.postData ? e.postData.contents : 'no postData'));
-    
-    return ContentService
-      .createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
 }
 
 /* ─── GET handler — health check ─── */
 function doGet(e) {
   return ContentService
-    .createTextOutput(JSON.stringify({ status: 'ok', message: 'Prasadika AI Careers endpoint is live.' }))
+    .createTextOutput(JSON.stringify({ status: 'ok', message: 'Prasadika AI website form endpoint is live.' }))
     .setMimeType(ContentService.MimeType.JSON);
 }

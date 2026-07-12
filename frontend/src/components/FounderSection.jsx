@@ -142,7 +142,7 @@ export const FounderSection = () => {
         <a
           href="https://www.linkedin.com/in/parigyan-gaur"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           aria-label="Open Parigyan Gaur on LinkedIn"
           className={`group flex items-center gap-3 rounded-full border border-teal-200/25 bg-slate-950/58 px-5 py-3 text-white shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl transition-all delay-300 duration-1000 hover:-translate-y-1 hover:border-teal-200/55 hover:bg-teal-300/12 md:px-6 md:py-4 ${
             isNameVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'

@@ -2127,6 +2127,21 @@ code {
     --service-photo-tilt: -2deg;
 }
 
+@media (max-width: 1279px), (max-height: 760px) {
+    .service-copy-from-left,
+    .service-copy-from-right {
+        --service-copy-x: 0;
+        --service-copy-skew: 0deg;
+    }
+
+    .service-photo-from-left,
+    .service-photo-from-right {
+        --service-photo-x: 0;
+        --service-photo-rotate: 0deg;
+        --service-photo-tilt: 0deg;
+    }
+}
+
 .service-story {
     transform-style: preserve-3d;
 }

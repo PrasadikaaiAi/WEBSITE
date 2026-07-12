@@ -97,10 +97,10 @@ export const ScrollVideoHero = () => {
 
       const sectionDistance = (section.offsetTop - localScroll) / Math.max(window.innerHeight, 1);
       const distanceMagnitude = Math.min(Math.abs(sectionDistance), 1);
-      const isMobile = window.innerWidth < 768;
-      const opacity = Math.max(0, 1 - distanceMagnitude * (isMobile ? 0.95 : 1.25));
-      const scale = 1 - distanceMagnitude * (isMobile ? 0.018 : 0.035);
-      const blur = distanceMagnitude * (isMobile ? 2.5 : 5);
+      const isCompactViewport = window.innerWidth < 1280 || window.innerHeight < 760;
+      const opacity = Math.max(0, 1 - distanceMagnitude * (isCompactViewport ? 0.95 : 1.25));
+      const scale = 1 - distanceMagnitude * (isCompactViewport ? 0.018 : 0.035);
+      const blur = distanceMagnitude * (isCompactViewport ? 2.5 : 5);
 
       if (sideElements.length > 0) {
         content.style.opacity = '1';
@@ -109,8 +109,8 @@ export const ScrollVideoHero = () => {
 
         sideElements.forEach((element) => {
           const direction = element.dataset.scrollSide === 'left' ? -1 : 1;
-          const translateX = isMobile ? 0 : direction * distanceMagnitude * 120;
-          const translateY = sectionDistance * (isMobile ? 32 : 18);
+          const translateX = isCompactViewport ? 0 : direction * distanceMagnitude * 120;
+          const translateY = sectionDistance * (isCompactViewport ? 32 : 18);
 
           element.style.opacity = opacity.toFixed(3);
           element.style.transform = `translate3d(${translateX.toFixed(2)}px, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
@@ -119,7 +119,7 @@ export const ScrollVideoHero = () => {
         return;
       }
 
-      const translateLimit = isMobile ? 42 : 90;
+      const translateLimit = isCompactViewport ? 42 : 90;
       const translateY = Math.max(-translateLimit, Math.min(sectionDistance * translateLimit, translateLimit));
       content.style.opacity = opacity.toFixed(3);
       content.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
@@ -238,12 +238,19 @@ export const ScrollVideoHero = () => {
     const previousScrollSnapType = html.style.scrollSnapType;
     const previousScrollPaddingTop = html.style.scrollPaddingTop;
     const previousOverscrollBehaviorY = html.style.overscrollBehaviorY;
+    const applyScrollBehavior = () => {
+      const canUseSnap = window.innerWidth >= 1024 && window.innerHeight >= 760;
 
-    html.style.scrollSnapType = 'y mandatory';
-    html.style.scrollPaddingTop = '80px';
-    html.style.overscrollBehaviorY = 'contain';
+      html.style.scrollSnapType = canUseSnap ? 'y mandatory' : 'none';
+      html.style.scrollPaddingTop = canUseSnap ? '80px' : '0px';
+      html.style.overscrollBehaviorY = canUseSnap ? 'contain' : 'auto';
+    };
+
+    applyScrollBehavior();
+    window.addEventListener('resize', applyScrollBehavior);
 
     return () => {
+      window.removeEventListener('resize', applyScrollBehavior);
       html.style.scrollSnapType = previousScrollSnapType;
       html.style.scrollPaddingTop = previousScrollPaddingTop;
       html.style.overscrollBehaviorY = previousOverscrollBehaviorY;
@@ -265,9 +272,9 @@ export const ScrollVideoHero = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-slate-950/65 via-slate-950/35 to-slate-950/80" />
       </div>
 
-      <section id="home" className="relative z-10 flex min-h-screen snap-start snap-always items-center justify-center px-6 pt-20 lg:px-8">
+      <section id="home" className="relative z-10 flex min-h-screen snap-start snap-always items-center justify-center px-6 py-28 lg:px-8">
         <div data-scroll-content className="mx-auto max-w-5xl text-center will-change-[opacity,transform,filter]">
-          <h1 className="text-7xl font-light tracking-tight text-white md:text-8xl lg:text-[10rem]">
+          <h1 className="text-[clamp(3.2rem,8.2vw,8rem)] font-light leading-[1.04] tracking-tight text-white xl:text-[clamp(7rem,10vw,10rem)]">
             <span className="home-hero-title-line block">Welcome to</span>
             <span className="home-hero-title-line home-hero-title-brand mt-2 block bg-gradient-to-r from-teal-300 via-cyan-200 to-teal-300 bg-clip-text font-extralight text-transparent">
               PRASADIKA AI
@@ -283,7 +290,7 @@ export const ScrollVideoHero = () => {
       <section id="why-choose-us" className="relative z-10 flex min-h-screen snap-start snap-always items-center px-6 py-24 lg:px-8">
         <div data-scroll-content className="mx-auto grid w-full max-w-7xl gap-10 will-change-[opacity,transform,filter] lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div data-scroll-side="left" className="will-change-[opacity,transform,filter]">
-            <h2 className="text-6xl font-light text-white md:text-7xl lg:text-8xl">
+            <h2 className="text-[clamp(3.25rem,8vw,6rem)] font-light leading-tight text-white">
               Why to Choose{' '}
               <span className="bg-gradient-to-r from-teal-300 to-cyan-300 bg-clip-text text-transparent">
                 Prasadika AI
@@ -327,11 +334,11 @@ export const ScrollVideoHero = () => {
         </div>
       </section>
 
-      <section id="services" className="relative z-10 flex min-h-screen snap-start snap-always items-center px-6 py-24 lg:px-8">
+      <section id="services" className="relative z-10 flex min-h-screen snap-start snap-always items-start px-6 pb-20 pt-36 sm:pt-40 lg:px-8 lg:pb-24 lg:pt-48">
         <div data-scroll-content className="mx-auto w-full max-w-7xl will-change-[opacity,transform,filter]">
-          <div data-scroll-side="left" className="mb-12 flex flex-col gap-6 will-change-[opacity,transform,filter]">
+          <div data-scroll-side="left" className="mb-10 flex flex-col gap-6 will-change-[opacity,transform,filter] lg:mb-12">
             <div className="max-w-3xl">
-              <h2 className="text-6xl font-light text-white md:text-7xl lg:text-8xl">
+              <h2 className="text-[clamp(3.25rem,8vw,6rem)] font-light leading-tight text-white">
                 Our{' '}
                 <span className="bg-gradient-to-r from-teal-300 to-cyan-300 bg-clip-text text-transparent">
                   Services
@@ -379,7 +386,7 @@ export const ScrollVideoHero = () => {
 
       <section id="start-project" className="relative z-10 flex min-h-screen snap-start snap-always items-center justify-center px-6 py-24 lg:px-8">
         <div data-scroll-content className="mx-auto max-w-4xl text-center will-change-[opacity,transform,filter]">
-          <h2 className="text-6xl font-light text-white md:text-7xl lg:text-8xl">
+          <h2 className="text-[clamp(3.25rem,8vw,6rem)] font-light leading-tight text-white">
             Ready to transform your business with AI?
           </h2>
           <p className="mx-auto mt-6 max-w-3xl text-xl font-light leading-relaxed text-gray-200 md:text-2xl">

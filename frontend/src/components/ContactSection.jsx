@@ -48,7 +48,10 @@ export const ContactSection = () => {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          type: 'contact',
+          ...formData,
+        }),
       });
 
       toast.success('Thank you! Your message has been sent successfully. We\'ll get back to you soon.');
@@ -206,7 +209,7 @@ export const ContactSection = () => {
               />
               <video
                 className="aspect-[9/16] h-full w-full object-cover"
-                src="/videos/logo-motion.mp4"
+                src="/videos/contact-logo-motion.mp4"
                 autoPlay
                 loop
                 muted

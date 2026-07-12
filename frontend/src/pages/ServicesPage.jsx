@@ -146,7 +146,7 @@ const ServicesPage = () => {
           </span>
 
           <div className="relative z-10 mx-auto w-full max-w-7xl px-6 text-center lg:px-8">
-            <h1 className="services-hero-title font-changa-one mx-auto max-w-6xl text-6xl leading-[0.88] tracking-[-0.035em] text-white sm:text-7xl md:text-8xl lg:text-[8.5rem]">
+            <h1 className="services-hero-title font-changa-one mx-auto max-w-6xl text-[clamp(3.4rem,10vw,8.5rem)] leading-[0.9] tracking-[-0.025em] text-white">
               We build intelligence
               <span className="block bg-gradient-to-r from-teal-300 via-cyan-200 to-white bg-clip-text text-transparent">
                 that moves.
@@ -213,7 +213,7 @@ const ServicesPage = () => {
                       <span className="text-xs font-semibold uppercase tracking-[0.34em]">{service.eyebrow}</span>
                     </div>
 
-                    <h2 className="font-changa-one max-w-xl text-5xl leading-[0.95] tracking-[-0.025em] text-white md:text-6xl lg:text-7xl">
+                    <h2 className="font-changa-one max-w-xl text-[clamp(3rem,7vw,4.5rem)] leading-[0.98] tracking-[-0.015em] text-white">
                       {service.title}
                     </h2>
 
@@ -271,7 +271,7 @@ const ServicesPage = () => {
             <p className="mb-6 text-xs font-semibold uppercase tracking-[0.38em] text-teal-300">
               Your challenge can be next
             </p>
-            <h2 className="font-changa-one text-5xl leading-none text-white md:text-7xl lg:text-8xl">
+            <h2 className="font-changa-one text-[clamp(3rem,8vw,6rem)] leading-none text-white">
               Let&apos;s turn the complex
               <span className="block text-transparent [-webkit-text-stroke:1px_rgba(94,234,212,0.85)]">
                 into something useful.

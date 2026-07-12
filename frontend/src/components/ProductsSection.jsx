@@ -14,11 +14,11 @@ export const ProductsSection = () => {
         COMING SOON
       </span>
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-14 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-4 lg:px-8">
-        <div className="product-copy-enter relative z-20">
-          <div className="product-text-step mb-7 flex items-center gap-4">
+      <div className="relative z-10 mx-auto grid w-full min-w-0 max-w-7xl items-center gap-14 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-4 lg:px-8">
+        <div className="product-copy-enter relative z-20 min-w-0">
+          <div className="product-text-step mb-7 flex min-w-0 flex-wrap items-center gap-4">
             <span className="h-px w-12 bg-teal-300" />
-            <span className="text-xs font-semibold uppercase tracking-[0.38em] text-teal-200/70">
+            <span className="min-w-0 text-xs font-semibold uppercase tracking-[0.24em] text-teal-200/70 sm:tracking-[0.38em]">
               Prasadika product lab
             </span>
           </div>
@@ -29,14 +29,14 @@ export const ProductsSection = () => {
               aria-hidden="true"
             />
             <h1 className="font-changa-one leading-[0.78] tracking-[-0.045em]">
-              <span className="block bg-gradient-to-r from-white via-white to-teal-100 bg-clip-text text-[5.5rem] text-transparent sm:text-[7rem] lg:text-[9rem]">
+              <span className="block bg-gradient-to-r from-white via-white to-teal-100 bg-clip-text text-[clamp(3.6rem,17vw,9rem)] text-transparent">
                 STAY
               </span>
-              <span className="block text-[5.5rem] text-transparent [-webkit-text-stroke:2px_rgba(94,234,212,0.9)] sm:text-[7rem] lg:text-[9rem]">
+              <span className="block text-[clamp(3.6rem,17vw,9rem)] text-transparent [-webkit-text-stroke:2px_rgba(94,234,212,0.9)]">
                 TUNED
               </span>
             </h1>
-            <span className="font-changa-one absolute -right-2 bottom-1 text-6xl text-teal-300 sm:right-3 sm:text-8xl lg:-right-3 lg:text-9xl">
+            <span className="font-changa-one absolute -right-2 bottom-1 text-[clamp(3.5rem,14vw,8rem)] text-teal-300 sm:right-3 lg:-right-3">
               !
             </span>
           </div>
@@ -46,7 +46,7 @@ export const ProductsSection = () => {
             to turn ambitious ideas into useful, everyday experiences.
           </p>
 
-          <div className="product-text-step mt-9 flex flex-wrap items-center gap-5">
+          <div className="product-text-step mt-9 flex min-w-0 flex-col items-start gap-5 sm:flex-row sm:flex-wrap sm:items-center">
             <div className="flex items-center gap-3 rounded-full border border-teal-200/20 bg-teal-300/[0.07] px-5 py-3 backdrop-blur-md">
               <span className="relative flex h-3 w-3">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-300 opacity-70" />
@@ -57,14 +57,14 @@ export const ProductsSection = () => {
               </span>
             </div>
 
-            <div className="flex items-center gap-2 text-sm text-slate-400">
+            <div className="flex min-w-0 items-center gap-2 text-sm text-slate-400">
               <span>Next signal incoming</span>
               <ArrowDownRight className="h-4 w-4 text-teal-300" aria-hidden="true" />
             </div>
           </div>
         </div>
 
-        <div className="product-stage-enter relative mx-auto flex w-full max-w-2xl items-center justify-center">
+        <div className="product-stage-enter relative mx-auto flex w-full min-w-0 max-w-2xl items-center justify-center">
           <div className="product-orbit absolute h-[72%] w-[72%] rounded-full border border-dashed border-teal-200/20" />
           <div className="absolute h-[55%] w-[55%] rounded-full border border-cyan-200/10" />
           <div className="absolute h-[68%] w-[68%] rounded-full bg-teal-400/10 blur-3xl" />
@@ -75,7 +75,7 @@ export const ProductsSection = () => {
           <img
             src="/images/product-stay-tuned-character.png"
             alt="Friendly AI character holding a Stay Tuned sign"
-            className="product-character relative z-10 w-full max-w-[42rem] object-contain drop-shadow-[0_42px_55px_rgba(0,0,0,0.55)]"
+            className="product-character relative z-10 w-full max-w-[24rem] object-contain drop-shadow-[0_42px_55px_rgba(0,0,0,0.55)] sm:max-w-[34rem] lg:max-w-[42rem]"
           />
         </div>
       </div>
