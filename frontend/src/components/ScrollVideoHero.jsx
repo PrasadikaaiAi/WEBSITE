@@ -334,46 +334,46 @@ export const ScrollVideoHero = () => {
         </div>
       </section>
 
-      <section id="services" className="relative z-10 flex min-h-screen snap-start snap-always items-start px-6 pb-20 pt-36 sm:pt-40 lg:px-8 lg:pb-24 lg:pt-48">
+      <section id="services" className="relative z-10 flex min-h-[86vh] snap-start snap-always items-start px-6 pb-14 pt-28 sm:pt-32 lg:px-8 lg:pb-16 lg:pt-36">
         <div data-scroll-content className="mx-auto w-full max-w-7xl will-change-[opacity,transform,filter]">
-          <div data-scroll-side="left" className="mb-10 flex flex-col gap-6 will-change-[opacity,transform,filter] lg:mb-12">
+          <div data-scroll-side="left" className="mb-8 flex flex-col gap-4 will-change-[opacity,transform,filter] lg:mb-9">
             <div className="max-w-3xl">
-              <h2 className="text-[clamp(3.25rem,8vw,6rem)] font-light leading-tight text-white">
+              <h2 className="text-[clamp(3rem,7vw,5rem)] font-light leading-tight text-white">
                 Our{' '}
                 <span className="bg-gradient-to-r from-teal-300 to-cyan-300 bg-clip-text text-transparent">
                   Services
                 </span>
               </h2>
-              <p className="mt-6 text-xl font-light leading-relaxed text-gray-200 md:text-2xl">
+              <p className="mt-4 text-lg font-light leading-relaxed text-gray-200 md:text-xl">
                 From autonomous agents to dashboards, we design and engineer AI solutions that fit your operations and scale with your business.
               </p>
             </div>
           </div>
 
-          <div data-scroll-side="right" className="flex flex-wrap items-stretch justify-center gap-5 will-change-[opacity,transform,filter]">
+          <div data-scroll-side="right" className="flex flex-wrap items-stretch justify-center gap-4 will-change-[opacity,transform,filter]">
             {services.map((service, index) => (
               <Link
                 key={service.title}
                 to={`/services#${service.id}`}
-                className="group relative min-h-[240px] w-full overflow-hidden rounded-lg border border-teal-300/15 bg-slate-950/[0.78] p-8 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:border-teal-200/50 hover:bg-slate-950/90 hover:shadow-2xl hover:shadow-cyan-500/20 md:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)]"
+                className="group relative min-h-[190px] w-full overflow-hidden rounded-lg border border-teal-300/15 bg-slate-950/[0.78] p-6 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:border-teal-200/50 hover:bg-slate-950/90 hover:shadow-2xl hover:shadow-cyan-500/20 md:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.667rem)]"
               >
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(45,212,191,0.22),transparent_34%),linear-gradient(135deg,rgba(20,184,166,0.10),transparent_48%,rgba(125,211,252,0.12))] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 <div className="absolute -right-16 -top-16 h-36 w-36 rounded-full border border-teal-200/20 transition-all duration-700 group-hover:right-[-2rem] group-hover:top-[-2rem] group-hover:scale-125" />
                 <div className="absolute bottom-0 left-0 h-1 w-0 bg-gradient-to-r from-teal-300 via-cyan-300 to-transparent transition-all duration-500 group-hover:w-full" />
 
                 <div className="relative z-10 flex h-full flex-col justify-between">
-                  <div className="mb-8 flex items-center justify-between">
-                    <span className="text-sm font-light uppercase tracking-[0.28em] text-teal-100/70">
+                  <div className="mb-5 flex items-center justify-between">
+                    <span className="text-xs font-light uppercase tracking-[0.26em] text-teal-100/70">
                       Service {String(index + 1).padStart(2, '0')}
                     </span>
-                    <span className="h-px w-16 bg-gradient-to-r from-teal-200/70 to-transparent transition-all duration-500 group-hover:w-24" />
+                    <span className="h-px w-12 bg-gradient-to-r from-teal-200/70 to-transparent transition-all duration-500 group-hover:w-20" />
                   </div>
 
                   <div>
-                    <h3 className="text-3xl font-light text-white transition-colors duration-300 group-hover:text-teal-100">
+                    <h3 className="text-2xl font-light text-white transition-colors duration-300 group-hover:text-teal-100">
                       {service.title}
                     </h3>
-                    <p className="mt-5 text-base font-light leading-relaxed text-gray-300 transition-colors duration-300 group-hover:text-gray-100 md:text-lg">
+                    <p className="mt-3 text-sm font-light leading-relaxed text-gray-300 transition-colors duration-300 group-hover:text-gray-100 md:text-base">
                       {service.description}
                     </p>
                   </div>
