@@ -61,9 +61,9 @@ export const Footer = () => {
   ];
 
   const socialLinks = [
-    { icon: Linkedin, brandIcon: LinkedInBrandIcon, href: 'https://www.linkedin.com/in/prasadika-ai-6ab75a383?utm_source=share_via&utm_content=profile&utm_medium=member_android', label: 'LinkedIn' },
+    { icon: Linkedin, brandIcon: LinkedInBrandIcon, href: 'https://www.linkedin.com/company/prasadika-ai/', label: 'LinkedIn' },
     { icon: Twitter, brandIcon: TwitterBrandIcon, href: 'https://x.com/PrasadikaAi', label: 'X (Twitter)' },
-    { icon: Instagram, brandIcon: InstagramBrandIcon, href: 'https://www.instagram.com/prasadikaai/', label: 'Instagram' },
+    { icon: Instagram, brandIcon: InstagramBrandIcon, href: 'https://www.instagram.com/prasadika.ai?igsh=MWZ0NzlwOGp2aDJjcA==', label: 'Instagram' },
   ];
 
   const contactItems = [
