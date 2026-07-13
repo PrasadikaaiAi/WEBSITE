@@ -73,6 +73,8 @@ export const ScrollVideoHero = () => {
     const sections = Array.from(home.querySelectorAll('section'));
     const homeScrollTop = window.pageYOffset + rect.top;
     const localScroll = Math.max(window.pageYOffset - homeScrollTop, 0);
+    const isMobileViewport = window.innerWidth < 768;
+    const shouldDisableSectionExitAnimation = prefersReducedMotionRef.current || isMobileViewport;
     let progress = 0;
 
     sections.forEach((section) => {
@@ -83,15 +85,22 @@ export const ScrollVideoHero = () => {
         return;
       }
 
-      if (prefersReducedMotionRef.current) {
-        content.style.opacity = '1';
-        content.style.transform = 'none';
-        content.style.filter = 'none';
-        sideElements.forEach((element) => {
+      if (shouldDisableSectionExitAnimation) {
+        const resetElement = (element) => {
+          if (isMobileViewport && !prefersReducedMotionRef.current) {
+            element.style.removeProperty('opacity');
+            element.style.removeProperty('transform');
+            element.style.removeProperty('filter');
+            return;
+          }
+
           element.style.opacity = '1';
           element.style.transform = 'none';
           element.style.filter = 'none';
-        });
+        };
+
+        resetElement(content);
+        sideElements.forEach(resetElement);
         return;
       }
 
@@ -204,6 +213,64 @@ export const ScrollVideoHero = () => {
 
     return () => {
       reducedMotionQuery.removeEventListener('change', updateMotionPreference);
+    };
+  }, []);
+
+  useEffect(() => {
+    const home = homeRef.current;
+
+    if (!home) {
+      return undefined;
+    }
+
+    let observer;
+
+    const setMobileAppearance = () => {
+      observer?.disconnect();
+
+      const targets = Array.from(home.querySelectorAll('section')).flatMap((section) => {
+        const sideElements = Array.from(section.querySelectorAll('[data-scroll-side]'));
+        const content = section.querySelector('[data-scroll-content]');
+
+        return sideElements.length > 0 ? sideElements : [content].filter(Boolean);
+      });
+      const canAnimateAppearance = window.innerWidth < 768 && !prefersReducedMotionRef.current;
+
+      targets.forEach((target) => {
+        target.classList.remove('home-mobile-appear', 'home-mobile-appear-visible');
+      });
+
+      if (!canAnimateAppearance) {
+        return;
+      }
+
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) {
+            return;
+          }
+
+          entry.target.classList.add('home-mobile-appear-visible');
+          observer.unobserve(entry.target);
+        });
+      }, {
+        rootMargin: '0px 0px -14% 0px',
+        threshold: 0.18,
+      });
+
+      targets.forEach((target, index) => {
+        target.classList.add('home-mobile-appear');
+        target.style.setProperty('--home-mobile-appear-delay', `${Math.min(index * 70, 220)}ms`);
+        observer.observe(target);
+      });
+    };
+
+    setMobileAppearance();
+    window.addEventListener('resize', setMobileAppearance);
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', setMobileAppearance);
     };
   }, []);
 

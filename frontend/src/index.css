@@ -58,6 +58,19 @@ code {
 }
 
 @media (max-width: 767px) {
+    @keyframes home-mobile-section-appear {
+        from {
+            opacity: 0;
+            transform: translateY(26px) scale(0.985);
+            filter: blur(8px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+    }
+
     @keyframes home-hero-title-appear {
         from {
             opacity: 0;
@@ -84,12 +97,78 @@ code {
         animation-duration: 760ms;
         animation-delay: 520ms;
     }
+
+    .home-mobile-appear {
+        opacity: 0;
+        transform: translateY(26px) scale(0.985);
+        filter: blur(8px);
+    }
+
+    .home-mobile-appear-visible {
+        animation: home-mobile-section-appear 720ms var(--home-mobile-appear-delay, 0ms) cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
 }
 
 .font-changa-one {
     font-family: "Changa One", sans-serif;
     font-weight: 400;
     letter-spacing: 0;
+}
+
+@media (max-width: 767px) {
+    .footer-brand-card {
+        min-height: clamp(21rem, 58vw, 27rem);
+        margin-top: clamp(2.75rem, 10vw, 4.5rem);
+        padding: clamp(2rem, 7vw, 3rem) clamp(1.15rem, 4vw, 1.6rem) clamp(2rem, 7vw, 3rem) clamp(8.45rem, 34vw, 12.5rem);
+    }
+
+    .footer-brand-character {
+        top: auto;
+        bottom: clamp(1.6rem, 5vw, 2.25rem);
+        left: 0;
+        height: clamp(18rem, 74vw, 28rem);
+        transform: translateX(-32%);
+    }
+
+    .footer-brand-heading {
+        gap: clamp(0.6rem, 2.4vw, 0.9rem);
+    }
+
+    .footer-brand-logo {
+        width: clamp(3rem, 10vw, 4.35rem);
+        height: clamp(3rem, 10vw, 4.35rem);
+    }
+
+    .footer-brand-title {
+        font-size: clamp(1.22rem, 4.8vw, 2rem);
+        line-height: 1.1;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 374px) {
+    .footer-brand-card {
+        padding-right: 0.85rem;
+        padding-left: 7.25rem;
+    }
+
+    .footer-brand-character {
+        height: 17rem;
+        transform: translateX(-34%);
+    }
+
+    .footer-brand-heading {
+        gap: 0.45rem;
+    }
+
+    .footer-brand-logo {
+        width: 2.45rem;
+        height: 2.45rem;
+    }
+
+    .footer-brand-title {
+        font-size: 1.08rem;
+    }
 }
 
 @keyframes splash-enter {
