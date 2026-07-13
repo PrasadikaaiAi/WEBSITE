@@ -1,12 +1,8 @@
 import React from 'react';
 import {
-  ArrowUpRight,
-  Linkedin,
-  Instagram,
   Mail,
   MapPin,
   Phone,
-  Twitter,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { WHATSAPP_URL, WhatsAppIcon } from './WhatsAppChatButton';
@@ -61,9 +57,10 @@ export const Footer = () => {
   ];
 
   const socialLinks = [
-    { icon: Linkedin, brandIcon: LinkedInBrandIcon, href: 'https://www.linkedin.com/company/prasadika-ai/', label: 'LinkedIn' },
-    { icon: Twitter, brandIcon: TwitterBrandIcon, href: 'https://x.com/PrasadikaAi', label: 'X (Twitter)' },
-    { icon: Instagram, brandIcon: InstagramBrandIcon, href: 'https://www.instagram.com/prasadika.ai?igsh=MWZ0NzlwOGp2aDJjcA==', label: 'Instagram' },
+    { brandIcon: LinkedInBrandIcon, href: 'https://www.linkedin.com/company/prasadika-ai/', label: 'LinkedIn' },
+    { brandIcon: TwitterBrandIcon, href: 'https://x.com/PrasadikaAi', label: 'X (Twitter)' },
+    { brandIcon: InstagramBrandIcon, href: 'https://www.instagram.com/prasadika.ai?igsh=MWZ0NzlwOGp2aDJjcA==', label: 'Instagram' },
+    { brandIcon: WhatsAppIcon, href: WHATSAPP_URL, label: 'WhatsApp', isWhatsApp: true },
   ];
 
   const contactItems = [
@@ -77,7 +74,7 @@ export const Footer = () => {
       <div className="footer-signal-line absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-200/70 to-transparent" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-20">
-        <div className="mb-14 grid gap-8 border-b border-white/10 pb-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+        <div className="mb-14 border-b border-white/10 pb-12">
           <div>
             <h2 className="font-changa-one text-5xl leading-none text-white md:text-7xl">
               Let&apos;s Connect
@@ -85,25 +82,6 @@ export const Footer = () => {
             <p className="mt-5 max-w-2xl text-lg font-light leading-relaxed text-slate-300">
               Share the product, workflow, or website you want to build. We will help shape it into something practical, intelligent, and ready to launch.
             </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 lg:justify-end">
-            <Link
-              to="/contact"
-              className="group inline-flex items-center gap-3 rounded-lg border border-teal-200/35 bg-teal-300/10 px-6 py-4 text-sm font-normal uppercase tracking-[0.2em] text-teal-50 shadow-[0_0_36px_rgba(20,184,166,0.18)] transition-all duration-300 hover:-translate-y-1 hover:border-teal-100/70 hover:bg-teal-300/18 hover:shadow-[0_0_48px_rgba(94,234,212,0.32)]"
-            >
-              Start a project
-              <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-            </Link>
-            <a
-              href={WHATSAPP_URL}
-              aria-label="Chat with us on WhatsApp"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group grid h-14 w-14 place-items-center rounded-lg border border-emerald-200/35 bg-[#25D366] text-white shadow-[0_0_32px_rgba(37,211,102,0.28)] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-100/70 hover:bg-[#1ebe5d] hover:shadow-[0_0_44px_rgba(37,211,102,0.42)]"
-            >
-              <WhatsAppIcon className="h-7 w-7 transition-transform duration-300 group-hover:scale-110" />
-            </a>
           </div>
         </div>
 
@@ -186,12 +164,17 @@ export const Footer = () => {
                     aria-label={social.label}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group relative grid h-12 w-12 place-items-center overflow-hidden rounded-lg border border-teal-300/20 bg-slate-900/45 transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:border-teal-100/60 hover:bg-white hover:shadow-[0_0_34px_rgba(94,234,212,0.24)]"
+                    className={`group relative grid h-12 w-12 place-items-center overflow-hidden rounded-full border transition-all duration-300 hover:-translate-y-1 hover:scale-105 ${
+                      social.isWhatsApp
+                        ? 'border-emerald-200/35 bg-[#25D366] text-white shadow-[0_0_28px_rgba(37,211,102,0.28)] hover:border-emerald-100/70 hover:bg-[#1ebe5d] hover:shadow-[0_0_40px_rgba(37,211,102,0.42)]'
+                        : 'border-teal-300/20 bg-slate-900/45 hover:border-teal-100/60 hover:bg-white hover:shadow-[0_0_34px_rgba(94,234,212,0.24)]'
+                    }`}
                   >
-                    <span className="absolute inset-0 translate-y-full bg-gradient-to-t from-teal-300/20 to-transparent transition-transform duration-300 group-hover:translate-y-0" />
-                    <span className="relative grid h-6 w-6 place-items-center">
-                      <social.icon className="absolute h-5 w-5 text-slate-400 transition-all duration-300 group-hover:scale-75 group-hover:opacity-0" />
-                      <BrandIcon className="absolute h-6 w-6 scale-75 opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100" />
+                    {!social.isWhatsApp && (
+                      <span className="absolute inset-0 translate-y-full bg-gradient-to-t from-teal-300/20 to-transparent transition-transform duration-300 group-hover:translate-y-0" />
+                    )}
+                    <span className="relative grid h-6 w-6 place-items-center transition-transform duration-300 group-hover:scale-110">
+                      <BrandIcon className="h-6 w-6" />
                     </span>
                   </a>
                 );
