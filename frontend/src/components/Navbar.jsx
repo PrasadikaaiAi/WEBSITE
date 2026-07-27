@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowUpRight, House, Info, Mail, Menu, Package, Wrench, X } from 'lucide-react';
+import { ArrowUpRight, House, Info, LogIn, Mail, Menu, Package, Wrench, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 
 export const Navbar = ({ logoSrc = '/images/prasadika-home-logo.png' }) => {
@@ -26,6 +26,7 @@ export const Navbar = ({ logoSrc = '/images/prasadika-home-logo.png' }) => {
     { name: 'Products', path: '/products', icon: Package },
   ];
   const contactPath = '/contact';
+  const employeePortalUrl = 'https://ai-hr-775u.vercel.app/login';
 
   return (
     <nav
@@ -73,7 +74,7 @@ export const Navbar = ({ logoSrc = '/images/prasadika-home-logo.png' }) => {
             ))}
           </div>
 
-          <div className="hidden justify-end xl:flex">
+          <div className="hidden flex-nowrap justify-end gap-3 xl:flex xl:translate-x-10">
             <Link
               to={contactPath}
               className={`group relative inline-flex items-center gap-3 overflow-hidden rounded-2xl border px-5 py-4 text-sm font-normal uppercase tracking-[0.2em] shadow-[0_0_30px_rgba(20,184,166,0.16)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 ${
@@ -86,6 +87,14 @@ export const Navbar = ({ logoSrc = '/images/prasadika-home-logo.png' }) => {
               <span className="relative">Contact Us</span>
               <ArrowUpRight className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
             </Link>
+            <a
+              href={employeePortalUrl}
+              className="group relative inline-flex items-center gap-3 overflow-hidden rounded-2xl border border-cyan-200/30 bg-cyan-300/12 px-5 py-4 text-sm font-normal text-cyan-50 shadow-[0_0_30px_rgba(14,165,233,0.16)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-100/60 hover:bg-cyan-300/18"
+            >
+              <span className="absolute inset-0 translate-x-[-110%] bg-gradient-to-r from-transparent via-white/12 to-transparent transition-transform duration-700 group-hover:translate-x-[110%]" />
+              <span className="relative whitespace-nowrap">Employee Protal</span>
+              <LogIn className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </a>
           </div>
 
           <button
@@ -126,6 +135,19 @@ export const Navbar = ({ logoSrc = '/images/prasadika-home-logo.png' }) => {
                 <ArrowUpRight className="h-4 w-4 text-teal-100/60 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" />
               </Link>
             ))}
+            <a
+              href={employeePortalUrl}
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="group flex items-center justify-between rounded-2xl border border-cyan-200/25 bg-cyan-300/10 px-4 py-4 text-cyan-50 transition-all duration-200 hover:border-cyan-100/50 hover:bg-cyan-300/16"
+            >
+              <span className="flex items-center gap-3">
+                <span className="grid h-10 w-10 place-items-center rounded-xl border border-cyan-200/15 bg-slate-950/45 text-cyan-100/70">
+                  <LogIn className="h-5 w-5" />
+                </span>
+                <span className="mt-1 block text-base font-light">Employee Protal</span>
+              </span>
+              <ArrowUpRight className="h-4 w-4 text-cyan-100/70 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </a>
           </div>
         </div>
       </div>
