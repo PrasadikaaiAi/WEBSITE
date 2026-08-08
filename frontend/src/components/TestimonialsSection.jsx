@@ -118,7 +118,7 @@ export const TestimonialsSection = () => {
 
         {/* Testimonial Slider */}
         <div className="max-w-5xl mx-auto">
-          <div className="relative bg-slate-900/40 backdrop-blur-xl border border-teal-500/10 rounded-2xl p-10 lg:p-14 hover:border-teal-500/30 transition-all duration-500 hover:shadow-2xl hover:shadow-teal-500/10">
+          <div className="neo-card relative rounded-2xl border border-teal-500/10 bg-slate-900/40 p-10 backdrop-blur-xl transition-all duration-500 hover:border-teal-500/30 lg:p-14">
             {/* Quote Icon */}
             <div className="absolute top-8 left-8 w-16 h-16 bg-gradient-to-br from-teal-500/20 to-teal-600/20 rounded-full flex items-center justify-center">
               <Quote className="w-8 h-8 text-teal-400" />
@@ -142,7 +142,7 @@ export const TestimonialsSection = () => {
                     <p className="text-teal-400 font-light text-sm">{currentTestimonial.company}</p>
                   </div>
                 </div>
-                <div className="inline-block px-4 py-2 bg-teal-500/10 border border-teal-500/20 rounded-lg">
+                <div className="neo-card-soft inline-block rounded-lg border border-teal-500/20 bg-teal-500/10 px-4 py-2">
                   <span className="text-teal-400 text-sm font-light">{currentTestimonial.industry}</span>
                 </div>
               </div>

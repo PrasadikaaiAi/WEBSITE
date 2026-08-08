@@ -91,7 +91,7 @@ export const ContactSection = () => {
         </div>
 
         <div className="mt-14 grid gap-8 lg:grid-cols-[0.88fr_1.12fr]">
-          <div className="contact-form-enter relative overflow-hidden rounded-lg border border-teal-200/40 bg-slate-900/55 p-6 shadow-[0_0_30px_rgba(94,234,212,0.28),0_0_86px_rgba(20,184,166,0.22),0_0_130px_rgba(14,165,233,0.14),0_28px_70px_rgba(0,0,0,0.42)] backdrop-blur-2xl md:p-8 lg:order-2 lg:p-10">
+          <div className="contact-form-enter neo-card relative overflow-hidden rounded-lg border border-teal-200/40 bg-slate-900/55 p-6 backdrop-blur-2xl md:p-8 lg:order-2 lg:p-10">
             <div
               className="pointer-events-none absolute -inset-8 bg-[radial-gradient(ellipse_at_center,rgba(94,234,212,0.18),rgba(14,165,233,0.1)_42%,transparent_72%)] blur-2xl"
               aria-hidden="true"
@@ -198,7 +198,7 @@ export const ContactSection = () => {
               className="pointer-events-none absolute inset-x-8 -bottom-8 h-16 rounded-full bg-cyan-300/28 blur-3xl"
               aria-hidden="true"
             />
-            <div className="relative overflow-hidden rounded-lg border border-teal-200/50 bg-slate-950 shadow-[0_0_34px_rgba(94,234,212,0.45),0_0_92px_rgba(20,184,166,0.34),0_0_150px_rgba(14,165,233,0.22),0_28px_70px_rgba(0,0,0,0.48)]">
+            <div className="neo-card relative overflow-hidden rounded-lg border border-teal-200/50 bg-slate-950">
               <div
                 className="pointer-events-none absolute -inset-8 bg-[radial-gradient(ellipse_at_center,rgba(94,234,212,0.34),rgba(14,165,233,0.18)_42%,transparent_72%)] blur-2xl"
                 aria-hidden="true"

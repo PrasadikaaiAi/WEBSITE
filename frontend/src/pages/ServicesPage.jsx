@@ -14,8 +14,8 @@ const services = [
     description:
       'We engineer AI agents that understand objectives, plan multi-step work, use tools, collaborate, and adapt as conditions change—turning complex operations into intelligent systems that keep moving.',
     capabilities: ['Multi-agent systems', 'Tool-use & orchestration', 'Adaptive workflows'],
-    image: '/images/service-agentic-ai-transparent.png',
-    imageAlt: 'AI character presenting an autonomous agent workflow',
+    image: '/images/service-agentic-ai-office.png',
+    imageAlt: 'Team developing an agentic AI framework on multiple monitors',
     accent: 'teal',
   },
   {
@@ -27,8 +27,8 @@ const services = [
     description:
       'From text and code to images, audio, and structured data, we create production-ready generative AI experiences that help teams move from experimentation to measurable business value.',
     capabilities: ['LLM integration', 'Multimodal experiences', 'Custom AI pipelines'],
-    image: '/images/service-generative-ai.png',
-    imageAlt: 'AI character creating generative content at a digital workstation',
+    image: '/images/service-generative-ai-office.png',
+    imageAlt: 'Team collaborating on a generative AI creative studio interface',
     accent: 'cyan',
   },
   {
@@ -40,8 +40,8 @@ const services = [
     description:
       'We build context-aware assistants that speak your brand, connect with your knowledge and tools, and support customers or teams across web, mobile, voice, and messaging.',
     capabilities: ['Context-aware assistants', 'Voice & multilingual AI', 'Knowledge integration'],
-    image: '/images/service-conversational-ai.png',
-    imageAlt: 'AI character operating a conversational assistant interface',
+    image: '/images/service-conversational-ai-office.png',
+    imageAlt: 'Team building a conversational AI framework in a lab workspace',
     accent: 'emerald',
   },
   {
@@ -53,8 +53,8 @@ const services = [
     description:
       'We connect models, APIs, data, and business tools into adaptive automation systems that handle complex processes, manage exceptions, and improve the way work flows.',
     capabilities: ['Process automation', 'System integration', 'Intelligent document flows'],
-    image: '/images/service-automation.png',
-    imageAlt: 'AI character demonstrating an intelligent automation workflow',
+    image: '/images/service-automation-office.png',
+    imageAlt: 'Team reviewing an AI automation dashboard beside a robotic arm',
     accent: 'sky',
   },
   {
@@ -66,8 +66,8 @@ const services = [
     description:
       'We create responsive, high-performance digital platforms that combine clear storytelling, conversion-focused design, automation readiness, and intelligent features.',
     capabilities: ['Responsive experiences', 'AI-ready architecture', 'Performance & conversion'],
-    image: '/images/service-website.png',
-    imageAlt: 'AI character presenting a smart website development workspace',
+    image: '/images/service-website-office.png',
+    imageAlt: 'Team designing and coding a smart website dashboard',
     accent: 'blue',
   },
 ];
@@ -245,7 +245,7 @@ const ServicesPage = () => {
                       aria-hidden="true"
                     />
                     <div className={`absolute inset-[12%] rounded-full bg-gradient-to-br ${styles.glow} to-transparent blur-3xl`} />
-                    <div className={`service-media-frame relative overflow-hidden rounded-[2rem] border ${styles.border} bg-slate-900/25 shadow-[0_35px_100px_rgba(0,0,0,0.38)]`}>
+                    <div className={`service-media-frame neo-card relative overflow-hidden rounded-[2rem] border ${styles.border} bg-slate-900/25`}>
                       <span className="absolute left-5 top-5 z-20 flex items-center gap-2 rounded-full border border-white/15 bg-slate-950/45 px-3 py-1.5 text-[0.65rem] uppercase tracking-[0.22em] text-white/70 backdrop-blur-md">
                         <span className={`h-1.5 w-1.5 rounded-full ${styles.dot}`} />
                         Service {service.number}
@@ -253,7 +253,7 @@ const ServicesPage = () => {
                       <img
                         src={service.image}
                         alt={service.imageAlt}
-                        className="service-photo-image aspect-square h-full w-full object-cover"
+                        className="service-photo-image aspect-[16/10] h-auto w-full object-contain"
                       />
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-white/[0.035]" />
                       <div className="service-image-scan pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/80 to-transparent" />

@@ -58,7 +58,7 @@ export const FAQSection = () => {
             <AccordionItem 
               key={index} 
               value={`item-${index}`}
-              className="bg-slate-900/40 backdrop-blur-sm border border-teal-500/10 rounded-xl px-6 hover:border-teal-500/30 transition-all duration-300 data-[state=open]:border-teal-500/40 data-[state=open]:shadow-lg data-[state=open]:shadow-teal-500/10"
+              className="neo-card rounded-xl border border-teal-500/10 bg-slate-900/40 px-6 backdrop-blur-sm transition-all duration-300 hover:border-teal-500/30 data-[state=open]:border-teal-500/40"
             >
               <AccordionTrigger className="text-left text-lg font-light text-white hover:text-teal-400 transition-colors duration-300 py-5 hover:no-underline">
                 {faq.question}

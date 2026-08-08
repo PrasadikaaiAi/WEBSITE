@@ -192,7 +192,7 @@ export const AboutPage = () => {
               <span className="vision-marker vision-marker-teal mb-4 flex h-11 w-11 items-center justify-center rounded-full border border-teal-200/35 bg-slate-950 text-sm font-semibold text-teal-200 shadow-[0_0_32px_rgba(45,212,191,0.16)] md:absolute md:left-0 md:top-1">
                 01
               </span>
-              <div className="vision-card vision-card-teal border-l border-white/10 bg-white/[0.025] p-6 backdrop-blur-sm md:p-7">
+              <div className="vision-card vision-card-teal neo-card border-l border-white/10 bg-white/[0.025] p-6 backdrop-blur-sm md:p-7">
                 <p className="text-lg font-light leading-[1.85] text-gray-300 md:text-xl">
                   At <strong className="font-semibold text-white">Prasadika AI</strong>, we believe every business
                   deserves an{' '}
@@ -208,7 +208,7 @@ export const AboutPage = () => {
               <span className="vision-marker vision-marker-cyan mb-4 flex h-11 w-11 items-center justify-center rounded-full border border-cyan-200/35 bg-slate-950 text-sm font-semibold text-cyan-200 shadow-[0_0_32px_rgba(34,211,238,0.14)] md:absolute md:left-0 md:top-1">
                 02
               </span>
-              <div className="vision-card vision-card-cyan border-l border-white/10 bg-white/[0.025] p-6 backdrop-blur-sm md:p-7">
+              <div className="vision-card vision-card-cyan neo-card border-l border-white/10 bg-white/[0.025] p-6 backdrop-blur-sm md:p-7">
                 <p className="text-lg font-light leading-[1.85] text-gray-300 md:text-xl">
                   We’re building intelligent AI agents, automation solutions, and modern digital experiences that help
                   businesses{' '}
@@ -223,7 +223,7 @@ export const AboutPage = () => {
               <span className="vision-marker vision-marker-blue mb-4 flex h-11 w-11 items-center justify-center rounded-full border border-blue-200/35 bg-slate-950 text-sm font-semibold text-blue-200 shadow-[0_0_32px_rgba(96,165,250,0.14)] md:absolute md:left-0 md:top-1">
                 03
               </span>
-              <div className="vision-card vision-card-blue border-l border-white/10 bg-white/[0.025] p-6 backdrop-blur-sm md:p-7">
+              <div className="vision-card vision-card-blue neo-card border-l border-white/10 bg-white/[0.025] p-6 backdrop-blur-sm md:p-7">
                 <p className="text-lg font-light leading-[1.85] text-gray-300 md:text-xl">
                   As the world moves toward an AI-first future, our mission is to empower organizations with technology
                   that is intelligent, practical, and built for the way modern businesses operate. At Prasadika AI,

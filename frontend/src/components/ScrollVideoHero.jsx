@@ -372,7 +372,7 @@ export const ScrollVideoHero = () => {
             {whyChooseUs.map((item, index) => (
               <div
                 key={item.title}
-                className="group relative min-h-[240px] overflow-hidden rounded-lg border border-teal-300/15 bg-slate-950/[0.78] p-8 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:border-teal-200/50 hover:bg-slate-950/90 hover:shadow-2xl hover:shadow-cyan-500/20"
+                className="neo-card group relative min-h-[240px] overflow-hidden rounded-lg border border-teal-300/15 bg-slate-950/[0.78] p-8 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:border-teal-200/50 hover:bg-slate-950/90"
               >
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(45,212,191,0.22),transparent_34%),linear-gradient(135deg,rgba(20,184,166,0.10),transparent_48%,rgba(125,211,252,0.12))] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 <div className="absolute -right-16 -top-16 h-36 w-36 rounded-full border border-teal-200/20 transition-all duration-700 group-hover:right-[-2rem] group-hover:top-[-2rem] group-hover:scale-125" />
@@ -422,7 +422,7 @@ export const ScrollVideoHero = () => {
               <Link
                 key={service.title}
                 to={`/services#${service.id}`}
-                className="group relative min-h-[190px] w-full overflow-hidden rounded-lg border border-teal-300/15 bg-slate-950/[0.78] p-6 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:border-teal-200/50 hover:bg-slate-950/90 hover:shadow-2xl hover:shadow-cyan-500/20 md:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.667rem)]"
+                className="neo-card group relative min-h-[190px] w-full overflow-hidden rounded-lg border border-teal-300/15 bg-slate-950/[0.78] p-6 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:border-teal-200/50 hover:bg-slate-950/90 md:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.667rem)]"
               >
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(45,212,191,0.22),transparent_34%),linear-gradient(135deg,rgba(20,184,166,0.10),transparent_48%,rgba(125,211,252,0.12))] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 <div className="absolute -right-16 -top-16 h-36 w-36 rounded-full border border-teal-200/20 transition-all duration-700 group-hover:right-[-2rem] group-hover:top-[-2rem] group-hover:scale-125" />

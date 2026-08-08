@@ -86,7 +86,7 @@ export const Footer = () => {
         </div>
 
         <div className="mb-12 grid gap-8 md:grid-cols-2 lg:grid-cols-[1.25fr_0.75fr_1fr_0.75fr]">
-          <div className="footer-brand-card group relative mt-28 overflow-visible rounded-lg border border-white/10 bg-white/[0.025] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal-200/35 hover:bg-teal-300/[0.045] hover:shadow-[0_0_50px_rgba(20,184,166,0.13)] md:mt-0 md:pl-24 lg:pl-20 xl:pl-24">
+          <div className="footer-brand-card neo-card group relative mt-28 overflow-visible rounded-lg border border-white/10 bg-white/[0.025] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal-200/35 hover:bg-teal-300/[0.045] md:mt-0 md:pl-24 lg:pl-20 xl:pl-24">
             <img
               src="/images/footer-character.png"
               alt="PRASADIKA AI assistant character"
@@ -134,7 +134,7 @@ export const Footer = () => {
                 <a
                   key={item.label}
                   href={item.href}
-                  className="group flex items-center gap-3 rounded-lg border border-white/10 bg-slate-900/35 px-4 py-3 text-slate-300 transition-all duration-300 hover:-translate-y-0.5 hover:border-teal-200/35 hover:bg-teal-300/10 hover:text-teal-100"
+                  className="neo-card-soft group flex items-center gap-3 rounded-lg border border-white/10 bg-slate-900/35 px-4 py-3 text-slate-300 transition-all duration-300 hover:-translate-y-0.5 hover:border-teal-200/35 hover:bg-teal-300/10 hover:text-teal-100"
                 >
                   <span className="grid h-10 w-10 place-items-center rounded-lg bg-slate-950/70 text-teal-200 transition-all duration-300 group-hover:bg-teal-300/15 group-hover:shadow-[0_0_24px_rgba(94,234,212,0.18)]">
                     <item.icon className="h-5 w-5" />
@@ -142,7 +142,7 @@ export const Footer = () => {
                   <span className="min-w-0 break-words text-sm font-light">{item.label}</span>
                 </a>
               ))}
-              <div className="flex items-center gap-3 rounded-lg border border-white/10 bg-slate-900/35 px-4 py-3 text-slate-300">
+              <div className="neo-card-soft flex items-center gap-3 rounded-lg border border-white/10 bg-slate-900/35 px-4 py-3 text-slate-300">
                 <span className="grid h-10 w-10 place-items-center rounded-lg bg-slate-950/70 text-cyan-200">
                   <MapPin className="h-5 w-5" />
                 </span>

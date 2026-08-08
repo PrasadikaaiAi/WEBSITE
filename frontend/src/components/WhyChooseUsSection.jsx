@@ -65,7 +65,7 @@ export const WhyChooseUsSection = () => {
           {features.map((feature, index) => (
             <div
               key={index}
-              className="group relative bg-slate-900/40 backdrop-blur-sm border border-teal-500/10 rounded-xl p-6 lg:p-8 hover:border-teal-500/30 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-teal-500/20"
+              className="neo-card group relative rounded-xl border border-teal-500/10 bg-slate-900/40 p-6 backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:border-teal-500/30 lg:p-8"
             >
               {/* Glow Effect */}
               <div className="absolute inset-0 bg-gradient-to-br from-teal-500/5 to-transparent rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
@@ -90,7 +90,7 @@ export const WhyChooseUsSection = () => {
 
         {/* Bottom CTA */}
         <div className="mt-16 text-center">
-          <div className="inline-block bg-gradient-to-r from-teal-500/10 to-teal-600/10 border border-teal-500/20 rounded-2xl p-8 lg:p-12 backdrop-blur-sm">
+          <div className="neo-card inline-block rounded-2xl border border-teal-500/20 bg-gradient-to-r from-teal-500/10 to-teal-600/10 p-8 backdrop-blur-sm lg:p-12">
             <h3 className="text-2xl lg:text-3xl font-light text-white mb-4">
               Ready to transform your business with AI?
             </h3>

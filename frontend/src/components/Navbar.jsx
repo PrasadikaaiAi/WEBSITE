@@ -50,14 +50,14 @@ export const Navbar = ({ logoSrc = '/images/prasadika-home-logo.png' }) => {
             />
           </Link>
 
-          <div className="relative hidden items-center gap-1 rounded-2xl border border-white/10 bg-slate-950/48 p-1.5 shadow-[0_0_40px_rgba(45,212,191,0.14),0_20px_45px_rgba(0,0,0,0.28)] backdrop-blur-2xl ring-1 ring-teal-300/10 xl:flex">
+          <div className="neo-card relative hidden items-center gap-1 rounded-2xl border border-white/10 bg-slate-950/48 p-1.5 backdrop-blur-2xl ring-1 ring-teal-300/10 xl:flex">
             {navItems.map((item) => (
               <Link
                 key={item.name}
                 to={item.path}
                 className={`group relative min-w-28 overflow-hidden rounded-xl px-4 py-3 text-center transition-all duration-300 hover:-translate-y-0.5 ${
                   location.pathname === item.path
-                    ? 'border border-teal-200/30 bg-teal-300/12 text-teal-50 shadow-[0_0_26px_rgba(45,212,191,0.16)]'
+                    ? 'neo-card-soft border border-teal-200/30 bg-teal-300/12 text-teal-50'
                     : 'border border-transparent text-slate-300 hover:border-white/10 hover:bg-white/[0.045] hover:text-teal-100'
                 }`}
               >
@@ -77,7 +77,7 @@ export const Navbar = ({ logoSrc = '/images/prasadika-home-logo.png' }) => {
           <div className="hidden flex-nowrap justify-end gap-3 xl:flex xl:translate-x-10">
             <Link
               to={contactPath}
-              className={`group relative inline-flex items-center gap-3 overflow-hidden rounded-2xl border px-5 py-4 text-sm font-normal uppercase tracking-[0.2em] shadow-[0_0_30px_rgba(20,184,166,0.16)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 ${
+              className={`neo-card-soft group relative inline-flex items-center gap-3 overflow-hidden rounded-2xl border px-5 py-4 text-sm font-normal uppercase tracking-[0.2em] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 ${
                 location.pathname === contactPath
                   ? 'border-teal-100/55 bg-teal-300/18 text-teal-50'
                   : 'border-teal-200/25 bg-slate-950/45 text-teal-50 hover:border-teal-100/60 hover:bg-teal-300/12'
@@ -89,7 +89,7 @@ export const Navbar = ({ logoSrc = '/images/prasadika-home-logo.png' }) => {
             </Link>
             <a
               href={employeePortalUrl}
-              className="group relative inline-flex items-center gap-3 overflow-hidden rounded-2xl border border-cyan-200/30 bg-cyan-300/12 px-5 py-4 text-sm font-normal text-cyan-50 shadow-[0_0_30px_rgba(14,165,233,0.16)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-100/60 hover:bg-cyan-300/18"
+              className="neo-card-soft group relative inline-flex items-center gap-3 overflow-hidden rounded-2xl border border-cyan-200/30 bg-cyan-300/12 px-5 py-4 text-sm font-normal text-cyan-50 backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-100/60 hover:bg-cyan-300/18"
             >
               <span className="absolute inset-0 translate-x-[-110%] bg-gradient-to-r from-transparent via-white/12 to-transparent transition-transform duration-700 group-hover:translate-x-[110%]" />
               <span className="relative whitespace-nowrap">Employee Protal</span>
@@ -100,7 +100,7 @@ export const Navbar = ({ logoSrc = '/images/prasadika-home-logo.png' }) => {
           <button
             aria-label="Toggle menu"
             aria-expanded={isMobileMenuOpen}
-            className="justify-self-end rounded-2xl border border-teal-200/20 bg-slate-950/60 p-3 text-gray-100 shadow-[0_0_24px_rgba(45,212,191,0.16)] backdrop-blur-xl transition-all duration-200 hover:bg-teal-500/10 hover:text-teal-200 hover:shadow-[0_0_28px_rgba(45,212,191,0.28)] xl:hidden"
+            className="neo-card-soft justify-self-end rounded-2xl border border-teal-200/20 bg-slate-950/60 p-3 text-gray-100 backdrop-blur-xl transition-all duration-200 hover:bg-teal-500/10 hover:text-teal-200 xl:hidden"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -113,7 +113,7 @@ export const Navbar = ({ logoSrc = '/images/prasadika-home-logo.png' }) => {
           isMobileMenuOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
-        <div className="mx-4 mt-3 overflow-hidden rounded-3xl border border-teal-200/15 bg-slate-950/78 p-3 shadow-[0_0_35px_rgba(45,212,191,0.18),0_24px_55px_rgba(0,0,0,0.35)] backdrop-blur-2xl ring-1 ring-teal-300/15">
+        <div className="neo-card mx-4 mt-3 overflow-hidden rounded-3xl border border-teal-200/15 bg-slate-950/78 p-3 backdrop-blur-2xl ring-1 ring-teal-300/15">
           <div className="grid gap-2">
             {[...navItems, { name: 'Contact Us', path: contactPath, icon: Mail }].map((item) => (
               <Link
@@ -122,8 +122,8 @@ export const Navbar = ({ logoSrc = '/images/prasadika-home-logo.png' }) => {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`group flex items-center justify-between rounded-2xl border px-4 py-4 transition-all duration-200 ${
                   location.pathname === item.path
-                    ? 'border-teal-200/35 bg-teal-500/12 text-teal-100'
-                    : 'border-white/10 bg-white/[0.025] text-gray-200 hover:border-teal-200/25 hover:bg-teal-500/10 hover:text-teal-100'
+                    ? 'neo-card-soft border-teal-200/35 bg-teal-500/12 text-teal-100'
+                    : 'neo-card-soft border-white/10 bg-white/[0.025] text-gray-200 hover:border-teal-200/25 hover:bg-teal-500/10 hover:text-teal-100'
                 }`}
               >
                 <span className="flex items-center gap-3">
@@ -138,7 +138,7 @@ export const Navbar = ({ logoSrc = '/images/prasadika-home-logo.png' }) => {
             <a
               href={employeePortalUrl}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="group flex items-center justify-between rounded-2xl border border-cyan-200/25 bg-cyan-300/10 px-4 py-4 text-cyan-50 transition-all duration-200 hover:border-cyan-100/50 hover:bg-cyan-300/16"
+              className="neo-card-soft group flex items-center justify-between rounded-2xl border border-cyan-200/25 bg-cyan-300/10 px-4 py-4 text-cyan-50 transition-all duration-200 hover:border-cyan-100/50 hover:bg-cyan-300/16"
             >
               <span className="flex items-center gap-3">
                 <span className="grid h-10 w-10 place-items-center rounded-xl border border-cyan-200/15 bg-slate-950/45 text-cyan-100/70">
