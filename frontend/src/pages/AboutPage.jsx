@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import AboutSection from '../components/AboutSection';
-import FounderSection from '../components/FounderSection';
 
 const beliefs = [
   {
@@ -162,9 +161,6 @@ export const AboutPage = () => {
     <div className="min-h-screen bg-gradient-to-b from-slate-950 via-teal-950/20 to-slate-950">
       <Navbar />
       <AboutSection pageHero />
-      <div className="bg-slate-950 pt-16 md:pt-24 lg:pt-32">
-        <FounderSection />
-      </div>
       <section
         ref={visionRef}
         className={`vision-section relative overflow-hidden border-t border-white/10 bg-slate-950 px-6 py-20 md:py-28 lg:px-8 ${
